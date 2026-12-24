@@ -4,27 +4,31 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#050d22;color:#fff;font:800 14px system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 div,button{box-sizing:border-box;position:fixed;touch-action:none}
-#joy{left:6vw;bottom:12vh;width:40vmin;height:40vmin;border-radius:50%;background:#ffffff14;border:2px solid #fff6}
-#knob{position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;background:#fffc}
-button{width:23vmin;height:23vmin;border-radius:50%;border:2px solid #fff8;background:#ffffff22;color:#fff;font:inherit}
-button.on{background:#ffd21f;color:#08163a}
-#shoot{right:5vw;bottom:30vh}#pass{right:calc(5vw + 20vmin);bottom:8vh}#tackle{right:calc(5vw + 24vmin);bottom:48vh}#dash{right:5vw;bottom:62vh}
-#menu{left:50%;top:8px;translate:-50% 0;width:auto;height:36px;padding:0 16px;border-radius:99px}
+:root{--k:calc(min(100vw,177.78vh)/760)}
+#joy{width:calc(var(--k)*108);height:calc(var(--k)*108);left:calc(var(--k)*22 + env(safe-area-inset-left,0px));bottom:calc(var(--k)*22 + env(safe-area-inset-bottom,0px));border-radius:50%;background:#0004;border:2px solid #fff6}
+#knob{position:absolute;left:29%;top:29%;width:42%;height:42%;border-radius:50%;background:#fffc}
+#pass,#shoot,#tackle,#dash{width:calc(var(--k)*62);height:calc(var(--k)*62);margin:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) 0;padding:0;border-radius:50%;border:2px solid #fff9;background:#3b2412b3;color:#fff;font:800 max(8px,calc(var(--k)*12)) system-ui,sans-serif}
+#shoot{width:calc(var(--k)*78);height:calc(var(--k)*78);right:calc(var(--k)*14);bottom:calc(var(--k)*22);background:#c62828cc}
+#pass{right:calc(var(--k)*102);bottom:calc(var(--k)*14)}
+#tackle{right:calc(var(--k)*24);bottom:calc(var(--k)*112)}
+#dash{right:calc(var(--k)*100);bottom:calc(var(--k)*88)}
+#pass.on,#shoot.on,#tackle.on,#dash.on{background:#e8890c}
+#menu{right:calc(8px + env(safe-area-inset-right,0px));top:8px;width:36px;height:36px;border-radius:50%;border:2px solid #fffb;background:#050d22b3;color:#fff}
 #ket{left:0;right:0;bottom:6px;text-align:center;color:#ffd21f;pointer-events:none}
 </style></head><body>
 <div id="joy"><div id="knob"></div></div>
 <button id="pass">OPER</button><button id="shoot">TENDANG</button><button id="tackle">TEKEL</button><button id="dash">LARI</button>
-<button id="menu">JEDA</button><button id="unduh" style="left:10px;top:8px;width:auto;height:36px;padding:0 14px;border-radius:99px">⬇ Download</button><div id="ket">Menyambungkan...</div>
+<button id="menu">❚❚</button><button id="scan" style="left:50%;translate:-50% 0;top:8px;width:auto;height:36px;padding:0 14px;border-radius:99px">📷 SCAN QR</button><button id="unduh" style="left:10px;top:8px;width:auto;height:36px;padding:0 14px;border-radius:99px">⬇ Download</button><div id="ket">Menyambungkan...</div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const $=i=>document.getElementById(i),kode=(new URLSearchParams(location.search).get('k')||prompt('Masukkan KODE dari PC',localStorage.getItem('kode')||'')||'').trim().toUpperCase();
+const $=i=>document.getElementById(i),kode=(new URLSearchParams(location.search).get('k')||localStorage.getItem('kode')||'').trim().toUpperCase();
 localStorage.setItem('kode',kode);
 let c=null,x=0,z=0;
 const kirim=d=>{if(c&&c.open)c.send(d)},ket=t=>$('ket').textContent=t;
-function sambung(){if(!kode)return ket('Buka lewat link dari Pengaturan di PC.');
+function sambung(){if(!kode)return ket('Tekan SCAN QR, arahkan ke QR di PC.');
  const p=new Peer();let ulang=false;
  const lagi=()=>{if(ulang)return;ulang=true;c=null;ket('Terputus. Mencoba lagi...');p.destroy();setTimeout(sambung,2000)};
- p.on('open',()=>{const k=p.connect('bolastik-'+kode,{reliable:true});k.on('open',()=>{c=k;ket('Tersambung ✔')});k.on('close',lagi)});
+ p.on('open',()=>{const k=p.connect('bolastik-'+kode,{reliable:true});k.on('open',()=>{c=k;ket('Tersambung ✔')});k.on('close',lagi);k.on('data',d=>{for(const id of['pass','shoot','tackle','dash'])if(d[id])$(id).textContent=d[id]})});
  p.on('error',lagi)}
 const joy=$('joy');let jid=null;
 function geser(e){const r=joy.getBoundingClientRect();x=(e.clientX-r.left-r.width/2)/(r.width*.375);z=(e.clientY-r.top-r.height/2)/(r.width*.375);
@@ -42,5 +46,18 @@ setInterval(()=>kirim({t:'j',x,z}),200);
 addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().then(()=>screen.orientation.lock('landscape')).catch(()=>{})});
 $('unduh').onclick=e=>{e.stopPropagation();fetch(location.pathname).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='stik.html';a.click()}).catch(()=>alert('Gagal download. Buka lewat link GitHub Pages di Chrome.'))};
+$('scan').onclick=async e=>{e.stopPropagation();
+ try{if(!window.jsQR)await new Promise((ok,gagal)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=ok;s.onerror=gagal;document.head.appendChild(s)});
+  const aliran=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}),v=document.createElement('video'),tutup=document.createElement('button'),kanvas=document.createElement('canvas'),g=kanvas.getContext('2d',{willReadFrequently:true});
+  v.playsInline=v.muted=true;v.srcObject=aliran;v.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:5';
+  tutup.textContent='✕ TUTUP';tutup.style.cssText='left:50%;bottom:20px;translate:-50% 0;width:auto;height:40px;padding:0 18px;border-radius:99px;background:#050d22;z-index:6';
+  document.body.append(v,tutup);await v.play();let jalan=true;
+  const selesai=()=>{jalan=false;aliran.getTracks().forEach(t=>t.stop());v.remove();tutup.remove()};tutup.onclick=selesai;
+  (function baca(){if(!jalan)return;
+   if(v.videoWidth){kanvas.width=v.videoWidth;kanvas.height=v.videoHeight;g.drawImage(v,0,0);
+    const h=jsQR(g.getImageData(0,0,kanvas.width,kanvas.height).data,kanvas.width,kanvas.height),k=h&&(h.data.match(/[?&]k=([A-Z0-9]{8})/i)||[])[1];
+    if(k){selesai();localStorage.setItem('kode',k.toUpperCase());location.search='?k='+k;return}}
+   requestAnimationFrame(baca)})();
+ }catch(x){alert('Kamera tidak bisa dibuka. Buka stik dari link GitHub Pages di Chrome, lalu izinkan kamera.')}};
 sambung();
 </script></body></html>
