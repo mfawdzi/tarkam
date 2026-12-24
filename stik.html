@@ -1,0 +1,46 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Stik Bola Kampung</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#050d22;color:#fff;font:800 14px system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+div,button{box-sizing:border-box;position:fixed;touch-action:none}
+#joy{left:6vw;bottom:12vh;width:40vmin;height:40vmin;border-radius:50%;background:#ffffff14;border:2px solid #fff6}
+#knob{position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;background:#fffc}
+button{width:23vmin;height:23vmin;border-radius:50%;border:2px solid #fff8;background:#ffffff22;color:#fff;font:inherit}
+button.on{background:#ffd21f;color:#08163a}
+#shoot{right:5vw;bottom:30vh}#pass{right:calc(5vw + 20vmin);bottom:8vh}#tackle{right:calc(5vw + 24vmin);bottom:48vh}#dash{right:5vw;bottom:62vh}
+#menu{left:50%;top:8px;translate:-50% 0;width:auto;height:36px;padding:0 16px;border-radius:99px}
+#ket{left:0;right:0;bottom:6px;text-align:center;color:#ffd21f;pointer-events:none}
+</style></head><body>
+<div id="joy"><div id="knob"></div></div>
+<button id="pass">OPER</button><button id="shoot">TENDANG</button><button id="tackle">TEKEL</button><button id="dash">LARI</button>
+<button id="menu">JEDA</button><button id="unduh" style="left:10px;top:8px;width:auto;height:36px;padding:0 14px;border-radius:99px">⬇ Download</button><div id="ket">Menyambungkan...</div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),kode=(new URLSearchParams(location.search).get('k')||prompt('Masukkan KODE dari PC',localStorage.getItem('kode')||'')||'').trim().toUpperCase();
+localStorage.setItem('kode',kode);
+let c=null,x=0,z=0;
+const kirim=d=>{if(c&&c.open)c.send(d)},ket=t=>$('ket').textContent=t;
+function sambung(){if(!kode)return ket('Buka lewat link dari Pengaturan di PC.');
+ const p=new Peer();let ulang=false;
+ const lagi=()=>{if(ulang)return;ulang=true;c=null;ket('Terputus. Mencoba lagi...');p.destroy();setTimeout(sambung,2000)};
+ p.on('open',()=>{const k=p.connect('bolastik-'+kode,{reliable:true});k.on('open',()=>{c=k;ket('Tersambung ✔')});k.on('close',lagi)});
+ p.on('error',lagi)}
+const joy=$('joy');let jid=null;
+function geser(e){const r=joy.getBoundingClientRect();x=(e.clientX-r.left-r.width/2)/(r.width*.375);z=(e.clientY-r.top-r.height/2)/(r.width*.375);
+ const n=Math.hypot(x,z);if(n>1){x/=n;z/=n}$('knob').style.transform=`translate(${x*75}%,${z*75}%)`;kirim({t:'j',x,z})}
+joy.onpointerdown=e=>{jid=e.pointerId;joy.setPointerCapture(jid);geser(e)};
+joy.onpointermove=e=>{if(e.pointerId===jid)geser(e)};
+joy.onpointerup=joy.onpointercancel=()=>{jid=null;x=z=0;$('knob').style.transform='';kirim({t:'j',x,z})};
+for(const id of['pass','shoot','tackle','dash']){const el=$(id);let ax=0,ay=0;
+ const k=e=>kirim({t:'b',b:id,e:e.type,x:e.clientX-ax,y:e.clientY-ay});
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);el.classList.add('on');ax=e.clientX;ay=e.clientY;k(e);navigator.vibrate&&navigator.vibrate(15)};
+ el.onpointermove=e=>{if(el.classList.contains('on'))k(e)};
+ el.onpointerup=el.onpointercancel=e=>{el.classList.remove('on');k(e)}}
+$('menu').onclick=()=>kirim({t:'menu'});
+setInterval(()=>kirim({t:'j',x,z}),200);
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().then(()=>screen.orientation.lock('landscape')).catch(()=>{})});
+$('unduh').onclick=e=>{e.stopPropagation();fetch(location.pathname).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='stik.html';a.click()}).catch(()=>alert('Gagal download. Buka lewat link GitHub Pages di Chrome.'))};
+sambung();
+</script></body></html>
