@@ -95,7 +95,11 @@ body.menu>.btn,body.menu>#joy,body.menu>#score,body.menu>#gear,body.menu>#pow{di
 @keyframes timang{50%{transform:translateY(-4%)}}
 #utama[data-layar=utama] .kartu:nth-child(3)::before{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23010818' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'><g fill='%23010818'><circle cx='24' cy='24' r='7'/><circle cx='76' cy='24' r='7'/></g><path d='M26 35L30 58L43 70L42 88M30 58L20 72L8 86M27 39L42 48M25 39L12 50M74 35L70 58L57 70L58 88M70 58L80 72L92 86M73 39L58 48M75 39L88 50'/><circle cx='50' cy='82' r='7' fill='%23ffd21f' stroke='none'><animate attributeName='cx' values='47;53;47' dur='.4s' repeatCount='indefinite'/></circle></svg>");animation:duel .7s ease-in-out infinite alternate}
 @keyframes duel{from{transform:scale(.94)}to{transform:scale(1.06)}}
-</style><style>#title{top:0!important;bottom:0;display:flex;align-items:center;justify-content:center}#title b{width:100%}#title .logoBK{height:calc(var(--k)*230)!important}</style><style>#gear{border-radius:50%;border:2px solid #fffb;background:linear-gradient(90deg,#fff 0 35%,#0000 35% 65%,#fff 65%) center/36% 42% no-repeat,#050d22b3;box-shadow:0 2px 8px #0007}#gear:active{transform:scale(.9)}#menu{overflow:hidden;background:#0004}#menu div{position:absolute;inset:0;width:68%;height:84%;max-width:none;margin:auto;box-shadow:0 8px 30px #000a;border:1px solid #fff3;box-sizing:border-box;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(4,minmax(0,1fr));gap:.45em .9em;padding:.7em 1em;border-radius:.8em;font-size:max(9px,calc(var(--k)*15));background:linear-gradient(115deg,#050d22,#0d2661 55%,#1747a8)}#menu b{grid-column:1/-1;text-align:left;font-family:BKJ,BK,sans-serif!important;font-size:1.8em;line-height:1.1;text-transform:uppercase;border-left:.18em solid #ffd21f;padding-left:.4em}#menu button{padding:0 .9em;min-height:0;font-size:1em;text-transform:uppercase;text-align:left;border-radius:.2em;border-left:.25em solid #fff4;background:linear-gradient(90deg,#ffffff2b,#ffffff0d)}#menu #lanjut{background:#ffd21f;border-left-color:#fff;color:#08163a}#menu div{grid-template-rows:auto repeat(5,minmax(0,1fr))}#menu #mKeluar{grid-column:1/-1;text-align:center;border-left-color:#ff5a4f;border-right:.25em solid #ff5a4f;background:linear-gradient(90deg,#ff5a4f55,#ff5a4f22,#ff5a4f55)}</style></head><body>
+</style><style>#title{top:0!important;bottom:0;display:flex;align-items:center;justify-content:center}#title b{width:100%}#title .logoBK{height:calc(var(--k)*230)!important}</style><style>#gear{border-radius:50%;border:2px solid #fffb;background:linear-gradient(90deg,#fff 0 35%,#0000 35% 65%,#fff 65%) center/36% 42% no-repeat,#050d22b3;box-shadow:0 2px 8px #0007}#gear:active{transform:scale(.9)}#menu{overflow:hidden;background:#0004}#menu div{position:absolute;inset:0;width:68%;height:84%;max-width:none;margin:auto;box-shadow:0 8px 30px #000a;border:1px solid #fff3;box-sizing:border-box;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(4,minmax(0,1fr));gap:.45em .9em;padding:.7em 1em;border-radius:.8em;font-size:max(9px,calc(var(--k)*15));background:linear-gradient(115deg,#050d22,#0d2661 55%,#1747a8)}#menu b{grid-column:1/-1;text-align:left;font-family:BKJ,BK,sans-serif!important;font-size:1.8em;line-height:1.1;text-transform:uppercase;border-left:.18em solid #ffd21f;padding-left:.4em}#menu button{padding:0 .9em;min-height:0;font-size:1em;text-transform:uppercase;text-align:left;border-radius:.2em;border-left:.25em solid #fff4;background:linear-gradient(90deg,#ffffff2b,#ffffff0d)}#menu #lanjut{background:#ffd21f;border-left-color:#fff;color:#08163a}#menu div{grid-template-rows:auto repeat(5,minmax(0,1fr))}#menu #mKeluar{grid-column:1/-1;text-align:center;border-left-color:#ff5a4f;border-right:.25em solid #ff5a4f;background:linear-gradient(90deg,#ff5a4f55,#ff5a4f22,#ff5a4f55)}
+
+</style>
+</head>
+<body>
 <div id="buka">
 <style>
 #buka{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--k)*14);text-align:center;background:radial-gradient(60% 90% at 12% -10%,#ffffff2e,transparent 60%),radial-gradient(60% 90% at 88% -10%,#ffffff2e,transparent 60%),linear-gradient(#071233,#0d2466 65%,#050b1f);transition:opacity .6s}
@@ -321,9 +325,8 @@ let kamArah=null,kamTahan=0,kamW=null,kamPutar=0,mentah=[0,0],kunci=null;
 function kamera(dt){
 if(ulang&&ulang.t>=0&&ulang.sudut!==undefined){const g=ulang.f[ulang.f.length-1].b,s=Math.sign(g[0]),k=ulang.k;
 if(ulang.sudut===0){const a=-1.4+k*2.8,r=9-k*3;cam.position.set(B.x-s*Math.cos(a)*r,2+k*2,B.z+Math.sin(a)*r)}
-else{const e=1-Math.pow(1-k,3),a=-2.6+e*2.95,r=45-e*36,p=P[s>0?5:0].o.position;
-cam.position.set(s*(L-1)-s*Math.cos(a)*r,30-e*26.8,Math.sin(a)*r);
-cam.lookAt(p.x*e,1,p.z*e)}
+else{cam.position.set(s*(L+3.2),1.5+k*.3,g[2]*.4);   // rendah di balik jaring
+cam.lookAt(s*Math.min(s*B.x,L-.5),B.y*.7+.7,B.z)}
 if(ulang.sudut===0)cam.lookAt(B.x,B.y+.5,B.z)}
 else if(wajib&&wajib.bebas&&wajib.penalti&&!wajib.p.team){const p=wajib.p;let bx=0,bz=-(Math.sign(p.z)||1);
 if(!wajib.lempar){bx=(p.team?-L:L)-p.x;bz=-p.z}
@@ -528,7 +531,7 @@ else{fokus=c.x;if(jalan(c,asal.x,asal.z,6,dt)){
 // dipanggil tiap frame; hasil true berarti permainan terhenti
 function adegan(dt){const f=clock/durasi;
 if(tahap===0&&f>.2){tahap=1;berhenti();goats=[0,1,2,3,4,5].map(kambing);toast('AWAS KAMBING!',2);mbek()}
-else if(tahap===2&&f>.45){tahap=3;waktu=0;emak1.o.visible=true;emak1.x=Math.max(-2,Math.min(14,cx));emak1.z=-W-3;toast('PULANG!! PULANG!!',3);teriak('Pulang! Pulang!')}
+else if(tahap===2&&f>.45){tahap=3;waktu=0;emak1.o.visible=true;emak1.x=Math.max(-2,Math.min(14,cx));emak1.z=-W-3;teriak('Pulang! Pulang!')}
 else if(tahap===4&&f>.65){tahap=5;berhenti();const t=R()<.5?0:1,a=P.filter(q=>q.team===t&&!q.keeper&&q!==me);target=a[R()*a.length|0];ganti=cad[t];asal={x:target.x,z:target.z};
  ganti.legs.forEach(l=>l.rotation.x=0);emak2.o.visible=true;emak2.fase=0;emak2.x=Math.max(-2,Math.min(14,target.x));emak2.z=-W-3}
 if(tahap===1)sesiKambing(dt);
@@ -681,7 +684,7 @@ if(run&&!jeda){for(const p of P)if((cuaca===2||diAir(p))&&R()<dt*2)puff(p.x,p.z)
 // ===== waktu habis: anak-anak pulang =====
 const senja=new T.Color(0x3a2a55);
 function mulaiPulang(){pulang=0;ring.visible=false;jedaPamit=.8;stop=true;fokus=0;charge=-1;tahan=0;sprint=false;sayT=0;B.cu=null;B.own=null;emak1.o.visible=false;
-P.forEach(p=>p.salto=p.slide=p.down=0);document.body.classList.add('pulang');toast('MAGRIB! AYO PULANG',3);beep(700,.8)}
+P.forEach(p=>p.salto=p.slide=p.down=0);document.body.classList.add('pulang');toast('SUDAH MAHGRIB,\nwaktu habis',3);beep(700,.8)}
 function sesiPulang(dt){pulang+=dt;jedaPamit-=dt;const ada=P.filter(p=>p.o.visible);
 ada.forEach(p=>{if(pulang>1+P.indexOf(p)*.25)jalan(p,p.hx*.6,-W-6,4.5,dt);else gerak(p,p.x,p.z,dt);if(p.z<-W-3)p.o.visible=false});
 const q=P[4];bm.visible=q.o.visible;B.x=q.x+q.dx*.7;B.z=q.z+q.dz*.7;B.y=.32;B.vx=B.vy=B.vz=0;
@@ -3682,7 +3685,7 @@ kamera=function(dt){
 {let A=null;
 const tulisJudul=t=>$('judul-sinema').textContent=t;
 // satu desain untuk semua pengumuman di tengah layar
-document.head.insertAdjacentHTML('beforeend','<style>body #toast,body #judul-sinema{position:fixed;top:24%;left:0;right:0;width:auto;text-align:center;font-size:calc(var(--k,1)*34px);line-height:1.2;color:#ffd21f;text-shadow:0 3px 0 #5d2c00;text-transform:uppercase}body.kelahi #toast{top:24%}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>body #toast,body #judul-sinema{position:fixed;top:24%;left:0;right:0;width:auto;text-align:center;font-size:calc(var(--k,1)*34px);line-height:1.2;color:#ffd21f;text-shadow:0 3px 0 #5d2c00;text-transform:uppercase}body.kelahi #toast{top:12%}body #toast,body #judul-sinema{top:12%}body #toast,body.sinema #judul-sinema{opacity:.85;text-shadow:-2px -2px 0 #3a1a00,2px -2px 0 #3a1a00,-2px 2px 0 #3a1a00,2px 2px 0 #3a1a00,0 4px 6px #0009}body #toast,body #judul-sinema{font-size:30px;white-space:pre-line}body #toast,body.sinema #judul-sinema{opacity:.5}</style>');
 for(const el of[$('toast'),$('judul-sinema')]){let lama=el.textContent;
  new MutationObserver(()=>{const baru=el.textContent;if(baru===lama)return;
   if(baru)el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],400);
@@ -3753,4 +3756,81 @@ kickoff=function(tm){hentikanMinum();kickoffMinum(tm)};
 const pulangMinum=mulaiPulang;
 mulaiPulang=function(){if(online||jenis!=='turnamen'||sc[0]!==sc[1])return pulangMinum();
  stop=true;turunMinum('MINUM DULU, LANJUT ADU PENALTI',false,()=>{run=false;ring.visible=false;mulaiCuplikan()})}}
+</script>
+<script>
+// kamera sinematik: pembuka pertandingan dan kickoff dilihat dari atas
+{const LAMA=7.5;                                  // lama pembuka (detik)
+let intro=-1,antre=false,atas=null;
+const v=(x,y,z)=>new T.Vector3(x,y,z),halus=k=>k*k*(3-2*k);
+const pasang=(p,l)=>{window.sorotSkill=true;cam.position.copy(p);cam.lookAt(l)};
+const tv=()=>kam===1?[v(cx,8,B.z*.5+13),v(cx,0,B.z*.5-1)]:kam===2?[v(cx,30,8),v(cx,0,0)]:[v(cx,13,B.z*.3+21),v(cx,0,B.z*.3-1)];
+const mulaiAtas=([p,l])=>{atas={w:wajib,pos:p,lihat:l,lepas:0}};
+const posIntro=()=>{const e=halus(Math.min(1,Math.max(0,intro)/LAMA)),a=-4.3+e*3.58,r=40-e*29.4;
+ return[v(Math.sin(a)*r,28-e*24.8,Math.cos(a)*r),v(-.9*e,e,-4*(1-e))]};
+
+const tombol=document.createElement('button');tombol.textContent='Lewati ▶▶';
+tombol.style.cssText='position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:none;padding:9px 18px;border:0;border-radius:8px;background:#ffd21f;color:#08163a;font:800 14px system-ui';
+document.body.append(tombol);
+const tutup=()=>{if(intro>=0)document.body.classList.remove('opening');intro=-1;tombol.style.display='none'};
+const selesai=()=>{if(intro<0)return;const akhir=posIntro();tutup();kickoff(0);mulaiAtas(akhir);beep(700,.4)};
+tombol.onclick=selesai;
+
+const go0=$('go').onclick;
+$('go').onclick=()=>{tutup();atas=null;go0();antre=opening;if(!opening)mulaiAtas(tv())};
+
+// babak 2: kamera atas lagi setelah jeda minum
+const minum0=window.turunMinum;
+window.turunMinum=(teks,kembali,lanjut)=>minum0(teks,kembali,kembali?()=>{lanjut();mulaiAtas(tv())}:lanjut);
+
+const kameraDasar=kamera;
+kamera=function(dt){kameraDasar(dt);
+ if(ulang&&ulang.t>=0){window.sorotSkill=true;return}   // tayangan ulang tidak tertimpa pilihan kamera
+ if(online){antre=false;atas=null;tutup();return}
+ if(jeda)dt=0;
+ if(antre){if(opT0>=0)return;antre=false;           // tunggu animasi logo selesai
+  if(run){intro=0;document.body.classList.add('opening');tombol.style.display='block'}}
+ if(intro>=0){
+  if(!run){tutup();return}
+  intro+=dt;tunggu=true;$('toast').textContent='';
+  pasang(...posIntro());
+  if(intro>=LAMA)selesai();
+  return}
+ if(!atas)return;
+ if(!run||pulang>=0){atas=null;return}
+ if(!atas.lepas&&wajib===atas.w&&B.own===atas.w.p){   // bola belum ditendang
+  const k=1-Math.exp(-dt*3);atas.pos.lerp(v(0,23,6),k);atas.lihat.lerp(v(0,0,.5),k);
+  pasang(atas.pos,atas.lihat);return}
+ atas.lepas+=dt;                                    // sudah ditendang: kembali ke kamera TV
+ const e=halus(Math.min(1,atas.lepas/1.4)),[p,l]=tv();
+ pasang(atas.pos.clone().lerp(p,e),atas.lihat.clone().lerp(l,e));
+ if(e>=1)atas=null};}
+</script>
+<script>
+// pemain berjalan memasuki lapangan saat logo dan kamera pembuka
+{const LAMA=8.5;                         // waktu sampai semua pemain di posisi (detik)
+let t=-1,rute=[];
+const beres=()=>{t=-1;ring.visible=true;
+ for(const r of rute){const p=r.p;p.x=r.x;p.z=r.z;p.dx=r.dx;p.dz=r.dz;p.o.visible=true;gerak(p,p.x,p.z,.016)}};
+const maju=dt=>{t+=dt;ring.visible=false;
+ for(const r of rute){const p=r.p,ox=p.x,oz=p.z;
+  const k=Math.min(1,Math.max(0,(t-r.tunda)/(LAMA-r.tunda)));
+  const ax=r.sx,az=-W-.8,bz=-W+3.5,d1=bz-az,d2=Math.hypot(r.x-ax,r.z-bz),s=k*(d1+d2);
+  if(s<d1){p.x=ax;p.z=az+s}else{const u=(s-d1)/(d2||1);p.x=ax+(r.x-ax)*u;p.z=bz+(r.z-bz)*u}
+  p.o.visible=t>=r.tunda;
+  if(k<1){const dx=p.x-ox,dz=p.z-oz,n=Math.hypot(dx,dz);if(n>.001){p.dx=dx/n;p.dz=dz/n}else{p.dx=0;p.dz=1}}
+  else{p.dx=r.dx;p.dz=r.dz}
+  gerak(p,ox,oz,dt)}};
+
+const go1=$('go').onclick;
+$('go').onclick=()=>{if(t>=0)beres();go1();
+ if(!opening||online)return;
+ rute=P.map((p,i)=>({p,x:p.x,z:p.z,dx:p.dx,dz:p.dz,sx:p.team?1.2:-1.2,tunda:(i%5)*.5}));
+ for(const p of P){p.z=-W-.8;p.x=p.team?1.2:-1.2}
+ t=0;maju(.001)};
+
+const kameraJalan=kamera;
+kamera=function(dt){kameraJalan(dt);
+ if(t<0||jeda||dt<=0)return;
+ const masih=opT0>=0||(run&&document.body.classList.contains('opening'));
+ if(masih)maju(dt);else beres()};}
 </script>
