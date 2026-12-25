@@ -358,7 +358,7 @@ Object.assign(B,{own:p,x,z:p.z,y:1.9,vx:0,vy:0,vz:0,cu:null});wajib={p,t:0,lempa
 function tahanOper(p,dt){if(p===me&&Math.hypot(jx,jz)>.2){const n=Math.hypot(jx,jz);p.dx=jx/n;if(!wajib.lempar||jz/n*p.dz>0)p.dz=jz/n}}
 function aturWajib(dt){if(!wajib){const o=B.own;if(o&&!o.keeper&&Math.abs(B.z)>W+.5)lemparan(1-o.team);return}
 const p=wajib.p;if(B.own!==p){wajib=null;return}wajib.t+=dt;
-if(wajib.lempar){B.x=p.x+p.dx*.2;B.z=p.z+p.dz*.2;B.y=1.9;p.arms[0].rotation.x=p.arms[1].rotation.x=-2.8}
+if(wajib.lempar){B.x=p.x+p.dx*.2;B.z=p.z+p.dz*.2;B.y=2.1;B.dariLempar=p;B.lepas=false;B.ayun=.35;p.arms[0].rotation.x=p.arms[1].rotation.x=-3.1}
 for(const e of P)if(e.team!==p.team){e.cd=Math.max(e.cd,.2);const d=dist(e,p);if(d<3&&d>0){e.x=p.x+(e.x-p.x)/d*3;e.z=Math.max(-W,Math.min(W,p.z+(e.z-p.z)/d*3));e.o.position.set(e.x,0,e.z)}}
 if(!p.team)me=p;
 if(wajib.t>1.2&&p.team&&online!==1){const tinggi=wajib.lempar;pass(p,-1,0);if(tinggi)B.y=1.9;wajib=null}}
@@ -546,7 +546,7 @@ else{const t=.9,s=lengkung,a=9,vx=dx/(t*.93)+dz/d*s*a*t/2,vz=dz/(t*.93)-dx/d*s*a
  kick(p,vx,vz,Math.hypot(vx,vz),8.2);B.cu={x:-dz/d*s*a,z:dx/d*s*a};say(p,'BOLA ATAS!')}
 B.untuk=best;B.sampai=clock+2.2;me=best}
 const bisaSalto=p=>p.down<=0&&p.slide<=0&&!(p.salto>0)&&(B.own===p||(!B.own&&B.y>.7&&dist(p,B)<2.4));
-function salto(p){p.salto=.9;p.cd=1.4;p.sudah=false;p.dx=p.team?1:-1;p.dz=0;B.own=null;B.cu=null;toast('SALTO!!',1);beep(320,.2)}
+function salto(p){if(B.dariLempar)return;p.salto=.9;p.cd=1.4;p.sudah=false;p.dx=p.team?1:-1;p.dz=0;B.own=null;B.cu=null;toast('SALTO!!',1);beep(320,.2)}
 function prosesSalto(p,dt){p.salto-=dt;if(p.sudah)return;
 B.x=p.x;B.z=p.z;B.y=Math.max(B.y,.32)+(2.1-B.y)*Math.min(1,dt*10);B.vx=B.vy=B.vz=0;
 if(p.salto<.45){p.sudah=true;const fx=p.dx,gx=p.team?-L:L;kick(p,gx-p.x,(R()-.5)*4-p.z,22,2);p.dx=fx;p.dz=0;p.cd=1.4;beep(600,.25)}}
@@ -558,6 +558,10 @@ let gilir=0;
 const acak=a=>a[R()*a.length|0];
 function obrol(p,teks){const b=obrolan[gilir++%2];b.p=p;b.t=1.4;b.el.textContent=teks}
 function ekstra(dt){
+if(B.dariLempar){const q=B.dariLempar;
+ if(B.own&&B.own!==q)B.dariLempar=null;
+ else if(!B.own){if(!B.lepas){B.lepas=true;B.y=2.1;B.vy=Math.max(B.vy,4)}
+  if(B.ayun>0){B.ayun-=dt;q.arms[0].rotation.x=q.arms[1].rotation.x=-.8-2.3*Math.max(0,B.ayun)/.35}}}
 if(B.cu){if(!B.own&&B.y>.33){B.vx+=B.cu.x*dt;B.vz+=B.cu.z*dt}else B.cu=null}
 if(!B.own&&B.y>1)for(const p of P)if(p!==me&&!p.keeper&&bisaSalto(p)&&Math.abs((p.team?-L:L)-p.x)<13&&R()<dt*3){salto(p);break}
 jedaObrol-=dt;if(jedaObrol>0)return;jedaObrol=.9+R()*.8;
@@ -1403,7 +1407,7 @@ kamera=function(dt){kameraAsli(dt);if(B.own&&!B.own.keeper)pegang=B.own;
  const s=pencetak?-1:1,umur=5.5-pesta,b=bintang.o;
  P.forEach(p=>p.o.visible=true);
  if(lari(bintang,s*(L-3),sisi*(W-3),6.5,dt,umur)){
-  bintang.arms.forEach((a,j)=>a.rotation.set(0,0,(j?1:-1)*(1.4+Math.sin(umur*5)*.15)))}
+  bintang.arms[1].rotation.set(0,0,1.1);putarKanan(bintang)}
  else siuuu(bintang,s);
  kawan.forEach((p,i)=>{if(umur<.3+i*.2)return;
   const sudut=i*2.1+.5,x=b.position.x+Math.sin(sudut)*2,z=b.position.z+Math.cos(sudut)*2;
@@ -1411,8 +1415,9 @@ kamera=function(dt){kameraAsli(dt);if(B.own&&!B.own.keeper)pegang=B.own;
    p.o.position.y=lompat*.18;p.o.rotation.set(.15,Math.atan2(b.position.x-p.o.position.x,b.position.z-p.o.position.z),0,'YXZ');
    p.legs.forEach(a=>a.rotation.set(0,0,0));p.arms.forEach((a,j)=>a.rotation.set(-1.5,0,(j?1:-1)*.3))}});
  const k=P[(1-pencetak)*5];k.o.position.set(s*(L-1),-.45,2.4);k.o.rotation.set(0,-s*Math.PI/2,0);k.legs.forEach((a,j)=>a.rotation.set(j?-1.5:-.9,0,0));k.arms.forEach(a=>a.rotation.set(-.5,0,0));
- posKam.lerp(v3.set(b.position.x-s*6.5,2.8,b.position.z-sisi*5.5),Math.min(1,dt*3));
- cam.position.copy(posKam);cam.lookAt(b.position.x,1,b.position.z)};
+ const dekat=bintang.golSiu===sc[0]+sc[1];
+ posKam.lerp(v3.set(b.position.x-s*(dekat?4:6.5),dekat?1.5:2.8,b.position.z-sisi*(dekat?3.8:5.5)),Math.min(1,dt*3));
+ cam.position.copy(posKam);cam.lookAt(b.position.x,dekat?1.7:1,b.position.z)};
 const p3=$('p3');if(p3)new MutationObserver(()=>{if(pesta>0)selesai();rumpun.visible=p3.style.display!=='block'}).observe(p3,{attributes:true,attributeFilter:['style']})}
 </script>
 <script>
@@ -1972,7 +1977,7 @@ for(let i=0;i<34;i++){const a=i/34*6.3,d=acak(150,190);buatAwan(Math.cos(a)*d,ac
 // awan rendah di sela gunung supaya terlihat saat bermain
 for(let i=0;i<16;i++)buatAwan((i%2?1:-1)*acak(32,100),acak(-6,1),acak(-110,-55),acak(18,34),[0xff8a65,0xff7e79][i%2],.65);
 (function arak(ms){requestAnimationFrame(arak);if(!diBukit)return;const t=(ms||0)/1000;
- for(const a of awan)a.m.position.x=(a.x+t*a.laju+200)%400-200})();
+ for(const a of awan)a.m.position.x=a.x+Math.sin(t*a.laju*.08)*12})();
 // langit senja
 const aturSenja=aturDesa;
 aturDesa=function(v){aturSenja(v);if(diBukit){warnaLangit[0]=0xf4b79a;scene.background.set(warnaLangit[cuaca]);scene.fog.color.set(warnaLangit[cuaca])}}}
@@ -2917,6 +2922,8 @@ update=function(dt){
 };
 
 // --- selebrasi SIUUU ---
+window.putarKanan=p=>{const t=performance.now()/1000*13;
+ p.arms[0].rotation.set(-2.85+Math.sin(t)*.4,0,-.45-Math.cos(t)*.4)};
 window.siuuu=function(p,s){
  const gol=sc[0]+sc[1],umur=performance.now()/1000;
  if(p.golSiu!==gol){p.golSiu=gol;p.mulaiSiu=umur;p.teriakSiu=false}
@@ -2926,10 +2933,11 @@ window.siuuu=function(p,s){
  o.position.y=Math.sin(Math.PI*k)*1.4;
  o.rotation.set(0,akhir-Math.PI*(1-k),0,'YXZ'); // putar badan di udara
  if(k<1){
-  p.legs.forEach(l=>l.rotation.set(k>0?.5:0,0,0));
-  p.arms.forEach((a,j)=>a.rotation.set(0,0,(j?1:-1)*(k>0?2.8:.3)));
+  p.legs.forEach(l=>{l.rotation.set(k>0?-.35:-.6,0,0);l.lutut.rotation.x=k>0?.8:1.2});
+  if(k>0)o.position.y+=.05;else o.position.y=-.14;
+  p.arms[1].rotation.set(0,0,k>0?1.4:.4);putarKanan(p);
  }else{                                         // mendarat: kaki lebar, tangan ke bawah
-  p.legs.forEach((l,j)=>l.rotation.set(0,0,(j?1:-1)*.38));
+  p.legs.forEach((l,j)=>{l.rotation.set(0,0,(j?1:-1)*.38);l.lutut.rotation.x=0});
   p.arms.forEach((a,j)=>a.rotation.set(.45,0,(j?1:-1)*.75));
   if(!p.teriakSiu){p.teriakSiu=true;teriak('Siuuuu!');
    const el=document.createElement('div');el.textContent='SIUUUUU!';
@@ -3560,4 +3568,64 @@ ${k}=match] b::after{font-size:min(44px,5.8vw)!important}
 ${k}=atur] b::after{font-size:min(30px,4vw)!important}
 ${teks('match','GAS MAIN!')}${teks('wifi','MABAR YOK!')}${teks('atur','PENGATURAN')}
 </style>`)}
+</script>
+<script>
+// ===== SALTO REALISTIS + KAMERA 3D =====
+{
+// waktu, badan, tinggi pinggul, kaki kanan, lutut kanan, kaki kiri, lutut kiri, tangan ayun, tangan buka
+const K=[[0,0,.7,0,.01,0,.01,0,.1],
+[.18,.1,.52,-.7,1.2,-.7,1.2,.9,.2],
+[.36,-.7,1.15,-.3,.9,-1.9,.5,-2.6,.3],
+[.5,-1.5,1.5,-2.3,.05,-.5,1,-.9,1.35],
+[.65,-1.75,1,-1.7,.5,-.9,1.1,.5,1.2],
+[.78,-1.65,.3,-1.2,1.2,-1.2,1.4,1.1,.6],
+[.9,-.6,.45,-1,1.6,-.5,1.2,.6,.3],
+[1,0,.7,0,.01,0,.01,0,.1]];
+const fase=p=>Math.max(0,Math.min(1,1-p.salto/.9));
+poseSalto=function(p){
+ const k=fase(p);let i=1;while(i<K.length-1&&k>K[i][0])i++;
+ const A=K[i-1],C=K[i];let u=(k-A[0])/(C[0]-A[0]);u=u*u*(3-2*u);
+ const [,a,h,kaki,lutut,kaki2,lutut2,ayun,buka]=C.map((v,j)=>A[j]+(v-A[j])*u),n=-.7*Math.sin(a);
+ p.o.position.set(p.x+p.dx*n,h-.7*Math.cos(a),p.z+p.dz*n);
+ p.o.rotation.set(a,Math.atan2(p.dx,p.dz),0,'YXZ');
+ p.legs[0].rotation.x=kaki;p.legs[0].lutut.rotation.x=lutut;
+ p.legs[1].rotation.x=kaki2;p.legs[1].lutut.rotation.x=lutut2;
+ p.arms[0].rotation.x=p.arms[1].rotation.x=ayun;
+ p.arms[0].rotation.z=-buka;p.arms[1].rotation.z=buka;
+ p.gayaSalto=true};
+
+const updateSebelum=update;
+update=function(dt){
+ if(P.some(p=>p.salto>0&&fase(p)>.36&&fase(p)<.6))dt*=.6; // gerak lambat saat menendang
+ updateSebelum(dt);
+ for(const p of P){
+  if(p.salto>0){poseSalto(p);
+   if(!p.sudah){B.x=p.x-p.dx*.62;B.z=p.z-p.dz*.62;if(fase(p)>.36)B.y=2.3}}
+  else if(p.gayaSalto){p.gayaSalto=false;
+   p.legs.forEach(l=>l.lutut.rotation.x=0);p.arms.forEach(l=>l.rotation.z=0);
+   p.o.position.y=0;p.o.rotation.x=0}}};
+
+let w=0,sisa=0,bintang=null;
+const pos=new T.Vector3(),titik=new T.Vector3(),arahCam=new T.Vector3(),asal=new T.Vector3();
+const kameraSebelum=kamera;
+kamera=function(dt){
+ kameraSebelum(dt);
+ if(!run||ulang||wajib){w=sisa=0;bintang=null;return}
+ const p=P.find(q=>q.salto>0);
+ if(p){bintang=p;sisa=.8}else if(sisa>0)sisa-=dt;
+ w+=((p||sisa>0?1:0)-w)*Math.min(1,dt*(p?6:3));
+ if(!bintang||w<.01)return;
+ const s=bintang,gx=s.team?-L:L,sudut=.75+(p?fase(s):1)*.2;
+ const maju=new T.Vector3(-s.dx*Math.sin(sudut),-.22,-Math.cos(sudut)).normalize(),
+  kanan=new T.Vector3().crossVectors(maju,cam.up).normalize(),atas=new T.Vector3().crossVectors(kanan,maju);
+ const titikMuat=[[s.x-1,0,s.z],[s.x+1,0,s.z],[s.x,3.4,s.z],[gx,0,-GW],[gx,0,GW],[gx,2.8,-GW],[gx,2.8,GW]].map(a=>new T.Vector3(...a));
+ titik.set(0,0,0);titikMuat.forEach(v=>titik.addScaledVector(v,1/titikMuat.length));
+ const tv=Math.tan(cam.fov*Math.PI/360),th=tv*cam.aspect;
+ let jarak=6;
+ for(const v of titikMuat){const r=v.clone().sub(titik);
+  jarak=Math.max(jarak,Math.max(Math.abs(r.dot(kanan))/th,Math.abs(r.dot(atas))/tv)*1.15-r.dot(maju))}
+ pos.copy(titik).addScaledVector(maju,-jarak);
+ cam.getWorldDirection(arahCam);asal.copy(cam.position).addScaledVector(arahCam,20);
+ cam.position.lerp(pos,w);cam.lookAt(asal.lerp(titik,w))};
+}
 </script>
