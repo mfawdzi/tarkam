@@ -321,8 +321,10 @@ let kamArah=null,kamTahan=0,kamW=null,kamPutar=0,mentah=[0,0],kunci=null;
 function kamera(dt){
 if(ulang&&ulang.t>=0&&ulang.sudut!==undefined){const g=ulang.f[ulang.f.length-1].b,s=Math.sign(g[0]),k=ulang.k;
 if(ulang.sudut===0){const a=-1.4+k*2.8,r=9-k*3;cam.position.set(B.x-s*Math.cos(a)*r,2+k*2,B.z+Math.sin(a)*r)}
-else cam.position.set(s*(L+7-k*2),2.2,g[2]+6-k*12);
-cam.lookAt(B.x,B.y+.5,B.z)}
+else{const e=1-Math.pow(1-k,3),a=-2.6+e*2.95,r=45-e*36,p=P[s>0?5:0].o.position;
+cam.position.set(s*(L-1)-s*Math.cos(a)*r,30-e*26.8,Math.sin(a)*r);
+cam.lookAt(p.x*e,1,p.z*e)}
+if(ulang.sudut===0)cam.lookAt(B.x,B.y+.5,B.z)}
 else if(wajib&&(wajib.lempar||wajib.bebas)&&!wajib.p.team){const p=wajib.p;let bx=0,bz=-(Math.sign(p.z)||1);
 if(!wajib.lempar){bx=(p.team?-L:L)-p.x;bz=-p.z}
 const dasar=Math.atan2(bz,bx);let fx=Math.cos(dasar),fz=Math.sin(dasar);
@@ -3002,7 +3004,9 @@ function orang(c){const o=new T.Group();o.visible=false;scene.add(o);
 const uang=[...Array(60)].map((_,i)=>{const m=new T.Mesh(new T.PlaneGeometry(.36,.18),new T.MeshBasicMaterial({color:[0xe0454b,0x3f7fd0,0xe0454b,0x4caf50][i%4],side:T.DoubleSide}));m.visible=false;scene.add(m);return m});
 const penyawer=[orang(0x6a1b9a),orang(0xef6c00),orang(0x2e7d32)];
 let sawer=0,penerima=null,pegang=null;
-function stopSawer(){sawer=0;document.body.classList.remove('pesta');uang.forEach(m=>m.visible=false);penyawer.forEach(q=>q.o.visible=false)}
+const sini=document.createElement('div');sini.className='say';sini.textContent='SINI, BANG!';sini.hidden=true;
+sini.style.cssText='z-index:6;font-size:14px;padding:5px 10px;border:2px solid #222';document.body.append(sini);
+function stopSawer(){sawer=0;sini.hidden=true;document.body.classList.remove('pesta');uang.forEach(m=>m.visible=false);penyawer.forEach(q=>q.o.visible=false)}
 function langkah(q,x,z,laju,dt,t){const o=q.o,dx=x-o.position.x,dz=z-o.position.z,d=Math.hypot(dx,dz);
  if(d<.1){q.kaki.forEach(k=>k.rotation.x=0);return false}
  const j=Math.min(d,laju*dt);o.position.x+=dx/d*j;o.position.z+=dz/d*j;o.rotation.y=Math.atan2(dx,dz);
@@ -3021,7 +3025,8 @@ function tickSawer(dt){
  document.body.classList.add('pesta');
  const q=penyawer[0],o=q.o;
  if(!o.visible){o.visible=true;const s=p.z<0?-1:1;o.position.set(Math.max(-L+3,Math.min(L-3,p.x+(p.x>0?-4:4))),0,s*(W+1.6));o.rotation.set(0,s>0?Math.PI:0,0);
-  q.lengan.forEach(a=>a.rotation.set(0,0,0));q.kaki.forEach(k=>k.rotation.x=0);obrol({get x(){return o.position.x},get z(){return o.position.z}},'SINI, BANG!')}
+  q.lengan.forEach(a=>a.rotation.set(0,0,0));q.kaki.forEach(k=>k.rotation.x=0);}
+
  const x=o.position.x,sisi=o.position.z<0?-1:1,tz=sisi*(W+.3);
  penerima.legs.forEach(l=>l.rotation.set(0,0,0));penerima.arms.forEach(a=>a.rotation.set(0,0,0));
  const dx=x-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),sampai=d<.1;
@@ -3041,7 +3046,11 @@ function tickSawer(dt){
  // kamera 3D: lebar saat dipanggil, mendekat saat uang diberikan
  const k=Math.max(0,Math.min(1,(t-1.5)/2.8)),sudut=.45+k*.8+Math.max(0,t-4.3)*.05,jarak=9-k*5.3;
  cam.position.set(x+Math.sin(sudut)*jarak,3.4-k*1.3,sisi*(W+.9)-sisi*Math.cos(sudut)*jarak);
- cam.lookAt(x+(p.x-x)*(1-k)*.5,1.25,sisi*(W+.9))}
+ cam.lookAt(x+(p.x-x)*(1-k)*.5,1.25,sisi*(W+.9));
+ sini.hidden=t>=4.3;
+ cam.updateMatrixWorld();v3.set(x,2.4,o.position.z).project(cam);
+ sini.style.left=Math.max(60,Math.min(document.body.clientWidth-60,(v3.x+1)/2*document.body.clientWidth))+'px';
+ sini.style.top=Math.max(60,(1-v3.y)/2*document.body.clientHeight)+'px'}
 
 // ===== upacara juara =====
 const CX=-12,CZ=-W-.3,LAMA=24;
@@ -3655,6 +3664,13 @@ kamera=function(dt){
 // adegan 3D: pemain ke pinggir lapangan untuk minum
 {let A=null;
 const tulisJudul=t=>$('judul-sinema').textContent=t;
+// satu desain untuk semua pengumuman di tengah layar
+document.head.insertAdjacentHTML('beforeend','<style>body #toast,body #judul-sinema{position:fixed;top:24%;left:0;right:0;width:auto;text-align:center;font-size:calc(var(--k,1)*34px);line-height:1.2;color:#ffd21f;text-shadow:0 3px 0 #5d2c00;text-transform:uppercase}body.kelahi #toast{top:24%}</style>');
+for(const el of[$('toast'),$('judul-sinema')]){let lama=el.textContent;
+ new MutationObserver(()=>{const baru=el.textContent;if(baru===lama)return;
+  if(baru)el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],400);
+  else{const h=el.cloneNode(false);h.textContent=lama;el.after(h);h.animate([{opacity:1},{opacity:0}],400).onfinish=()=>h.remove()}
+  lama=baru}).observe(el,{childList:true})}
 const mulus=(a,b,v)=>{const k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k)},antara=(a,b,k)=>a+(b-a)*k;
 const benda=(geo,warna,y,induk)=>{const m=new T.Mesh(geo,new T.MeshLambertMaterial({color:warna}));m.position.y=y;induk.add(m);return m};
 const botol=P.map(()=>{const g=new T.Group();benda(new T.CylinderGeometry(.09,.09,.34,10),0x4fc3f7,0,g);benda(new T.CylinderGeometry(.04,.04,.08,8),0xffffff,.21,g);g.visible=false;scene.add(g);return g});
