@@ -1557,7 +1557,7 @@ resetAdegan=function(){resetKelahiAsli();hitung=0;if(kel&&kel.t>=0)kam=kel.kam;k
 <script>
 // Tentang game + kontrol dari Google Drive
 {const VERSI='1.0',URL_KONTROL='https://firestore.googleapis.com/v1/projects/mftarkam/databases/(default)/documents/kontrol/game',EMAIL='mfawdziofficial@gmail.com';
-document.head.insertAdjacentHTML('beforeend','<style>#tbTentang{display:none;position:fixed;right:8px;bottom:8px;z-index:10;padding:7px 12px;border:0;border-radius:16px;background:#2a1c10;color:#fff;font-weight:800}body.menu #tbTentang{display:block}.lapis{position:fixed;inset:0;z-index:98;display:none;overflow:auto;background:#1b1209f2;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:16px;text-align:center}.lapis div{max-width:520px;margin:auto}.lapis p{text-align:left}.lapis button,.lapis a{display:inline-block;margin:4px;padding:8px 14px;border:0;border-radius:8px;background:#ffca28;color:#2a1c10;font-weight:800;text-decoration:none}#mati{z-index:99}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>#tbTentang{display:none;position:fixed;right:8px;bottom:8px;z-index:10;padding:7px 12px;border:0;border-radius:16px;background:#2a1c10;color:#fff;font-weight:800}body.menu #tbTentang{display:block}.lapis{position:fixed;inset:0;z-index:98;display:none;overflow:auto;background:#1b1209f2;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:16px;text-align:center}.lapis div{max-width:520px;margin:auto}.lapis p{text-align:left}.lapis button,.lapis a{display:inline-block;margin:4px;padding:8px 14px;border:0;border-radius:8px;background:#ffca28;color:#2a1c10;font-weight:800;text-decoration:none}#mati{z-index:99;background:#000000a6;text-align:left}#mati>div{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:0;padding:16px;background:#11203b;border:1px solid #ffffff38;border-radius:16px;box-shadow:0 16px 40px #00000080}#mati h2{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:#ffd21f;color:#08163a;font:800 12px/1.4 system-ui,sans-serif;text-transform:uppercase}#mati p{margin:0 0 4px;white-space:pre-line;color:#dbe7ff}#mati img{display:block;box-sizing:border-box;width:100%;object-fit:contain;margin-bottom:12px}#mati button,#mati a{box-sizing:border-box;width:100%;margin:8px 0 0;padding:10px;text-align:center;border:1px solid #ffffff38;border-radius:10px;background:#ffffff1c;color:#eef}#mati a{background:#ffd21f;color:#08163a}#mati>div{padding:0 0 16px;text-align:center;font-family:BK,system-ui,sans-serif;background:linear-gradient(160deg,#13264af2,#070d1ef5);border:1px solid #ffffff24;border-radius:18px;box-shadow:0 12px 32px #0009}#mati h2{display:block;margin:0 0 14px;padding:10px;border-radius:0;background:linear-gradient(90deg,#b8901c,#ffd85a,#b8901c);font:600 11px/1.6 BK,system-ui,sans-serif;letter-spacing:.2em}#mati p{margin:0 16px 8px;text-align:center;font-weight:600;color:#fff}#mati img{width:calc(100% - 32px);margin:0 16px 12px}#mati button,#mati a{width:calc(100% - 32px);margin:8px 16px 0;padding:12px;border-radius:12px;font:600 14px/1.4 BK,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}#mati a,#mati a[style*="display: none"]+button{border:0;background:linear-gradient(#ffe27a,#f5b800);box-shadow:0 3px 0 #9a7200;color:#08163a}#mati a+button{border:1px solid #ffffff55;background:none;color:#fff}</style>');
 document.body.insertAdjacentHTML('beforeend','<div class="lapis" id="tentang"><h2>Tentang</h2><nav><button data-h="game">Game</button><button data-h="privasi">Privasi</button><button data-h="syarat">Syarat</button><button data-h="versi">Versi</button></nav><section></section><footer><button data-h="tutup">‹ Kembali</button></footer></div><div class="lapis" id="mati"><div><h2></h2><p></p><a target="_blank" rel="noopener">Unduh versi baru</a><button>Nanti saja</button></div></div>');
 const el=id=>document.getElementById(id),tentang=el('tentang'),mati=el('mati');
 document.head.insertAdjacentHTML('beforeend','<style>#tentang{flex-direction:column;gap:.6em;box-sizing:border-box;padding:1em 1.4em;overflow:hidden;text-align:left;font-size:max(9px,calc(var(--k)*15));line-height:1.35;background:linear-gradient(115deg,#050d22,#0d2661 55%,#1747a8)}#tentang h2{margin:0;font-family:BKJ,BK,sans-serif!important;font-size:1.9em;line-height:1.1;text-transform:uppercase;border-left:.16em solid #ffd21f;padding-left:.4em}#tentang h2,#tentang nav,#tentang footer{flex:none}#tentang nav{display:flex;gap:.4em}#tentang button{margin:0;font-weight:600;font-size:max(11px,1em);padding:.55em .8em;border-radius:.3em;background:#ffffff1f;color:#fff}#tentang button.pilih{background:#ffd21f;color:#08163a}#tentang section{flex:1;min-height:0;overflow:auto;touch-action:pan-y}#tentang section>*{margin:0 0 .5em}#tentang section h2{font-size:1.3em;border:0;padding:0}#tentang section a{color:#ffd21f}#tentang footer{border-top:1px solid #ffffff33;padding-top:.5em}</style>');
@@ -1579,20 +1579,29 @@ function buka(h){tentang.style.display='flex';queueMicrotask(()=>pasTentang(h));
  if(baru()&&aman(info.link)){const a=document.createElement('a');a.href=info.link;a.target='_blank';a.rel='noopener';a.textContent='Unduh versi baru';s.append(a)}}
 utama.addEventListener('click',e=>{if(e.target.closest('[data-a="tentang"]'))buka('game')});
 tentang.onclick=e=>{const h=e.target.dataset.h;if(h==='tutup')tentang.style.display='none';else if(h)buka(h)};
-function terapkan(){const off=(info.aktif||'').toLowerCase()==='tidak',wajib=baru()&&(info.wajib||'').toLowerCase()==='ya',tawar=baru()&&!dilewati;
- if(!off&&!wajib&&!tawar){mati.style.display='none';return}
+function terapkan(){const off=(info.aktif||'').toLowerCase()==='tidak',wajib=baru()&&(info.wajib||'').toLowerCase()==='ya',tawar=baru()&&!dilewati,versiPop=off||wajib||tawar;
+ let dibaca='';try{dibaca=localStorage.getItem('pesanDibaca')||''}catch(e){}
+ const surat=!!(info.pesan||info.fotoData||info.previewLink)&&tandaPesan()!==dibaca;
+ if(!versiPop&&!surat){mati.style.display='none';return}
+ const diUtama=document.body.classList.contains('menu')&&!document.body.classList.contains('opening')&&utama.style.display!=='none'&&utama.dataset.layar==='utama';
+ if(!diUtama){clearTimeout(mati.tunda);mati.tunda=0;mati.siap=false;if(mati.style.display==='block'){mati.style.display='none';jeda=false}return}
+ if(!mati.siap){if(!mati.tunda)mati.tunda=setTimeout(()=>{mati.siap=true;terapkan()},7000);return}
  mati.style.display='block';jeda=true;
- mati.querySelector('h2').textContent=off?'Layanan sedang dimatikan':'Versi '+info.versi+' tersedia';
- mati.querySelector('p').textContent=info.pesan||(off?'Silakan coba lagi nanti.':'Silakan unduh versi terbaru.');
- const a=mati.querySelector('a');a.style.display=!off&&aman(info.link)?'inline-block':'none';a.href=aman(info.link)||'#';
- mati.querySelector('button').style.display=off||wajib?'none':'inline-block';
+ mati.querySelector('h2').textContent=off?'Layanan sedang dimatikan':versiPop?'Versi '+info.versi+' tersedia':'Pemberitahuan';
+ mati.querySelector('p').textContent=info.pesan||(off?'Silakan coba lagi nanti.':versiPop?'Silakan unduh versi terbaru.':'');
+ const a=mati.querySelector('a'),link=aman(versiPop?info.link:info.previewLink);a.style.display=!off&&link?'inline-block':'none';a.href=link||'#';
+ a.textContent=versiPop?'Unduh versi baru':'Buka link';
+ const t=mati.querySelector('button');t.style.display=off||wajib?'none':'inline-block';t.textContent=versiPop?'Nanti saja':'Tutup';
  let g=mati.querySelector('img');if(!g){g=document.createElement('img');g.style.cssText='max-width:100%;max-height:45vh;border-radius:10px';mati.querySelector('p').before(g)}
- g.style.display=aman(info.foto)?'':'none';if(aman(info.foto)&&g.getAttribute('src')!==info.foto)g.src=info.foto}
-mati.querySelector('button').onclick=()=>{dilewati=true;jeda=false;terapkan()};
+ const foto=/^data:image\//.test(info.fotoData||'')?info.fotoData:aman(info.foto);
+ g.style.display=foto?'':'none';if(foto&&g.getAttribute('src')!==foto)g.src=foto}
+function tandaPesan(){const f=info.fotoData||'';return[info.pesan||'',info.previewLink||'',f.length,f.slice(-40)].join('|')}
+mati.querySelector('button').onclick=()=>{if(baru())dilewati=true;try{localStorage.setItem('pesanDibaca',tandaPesan())}catch(e){}jeda=false;terapkan()};
 try{info=JSON.parse(localStorage.getItem('kontrol'))||{}}catch(e){}
-async function cek(){try{const j=await(await fetch(URL_KONTROL,{cache:'no-store'})).json();const d={};for(const k in j.fields||{})d[k]=String(Object.values(j.fields[k])[0]);if(!d.aktif)return;
+async function cek(){try{const j=await(await fetch(URL_KONTROL,{cache:'no-store'})).json();const d={};for(const k in j.fields||{})d[k]=String(Object.values(j.fields[k])[0]);if(!j.fields)return;
  const tadi=mati.style.display==='block';info=d;try{localStorage.setItem('kontrol',JSON.stringify(d))}catch(e){}
  terapkan();if(tadi&&mati.style.display==='none')jeda=false}catch(e){}}
+new MutationObserver(()=>terapkan()).observe(utama,{attributes:true,attributeFilter:['data-layar','style']});
 terapkan();cek();setInterval(cek,60000)}
 </script>
 <script>
