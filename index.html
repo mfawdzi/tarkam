@@ -1423,7 +1423,8 @@ kamera=function(dt){kameraAsli(dt);if(B.own&&!B.own.keeper)pegang=B.own;
  if(ulang&&ulang.t<0){ulang.t=-.5;pause+=dt}
  const s=pencetak?-1:1,umur=5.5-pesta,b=bintang.o;
  P.forEach(p=>p.o.visible=true);
- if(lari(bintang,s*(L-3),sisi*(W-3),6.5,dt,umur)){
+ const jarak=Math.hypot(s*(L-3)-b.position.x,sisi*(W-3)-b.position.z);
+ if(lari(bintang,s*(L-3),sisi*(W-3),Math.max(6.5,jarak/Math.max(.1,2.8-umur)),dt,umur)){
   bintang.arms[1].rotation.set(0,0,1.1);putarKanan(bintang)}
  else siuuu(bintang,s);
  kawan.forEach((p,i)=>{if(umur<.3+i*.2)return;
