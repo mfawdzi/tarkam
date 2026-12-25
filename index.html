@@ -3021,7 +3021,7 @@ function tickSawer(dt){
  document.body.classList.add('pesta');
  const q=penyawer[0],o=q.o;
  if(!o.visible){o.visible=true;const s=p.z<0?-1:1;o.position.set(Math.max(-L+3,Math.min(L-3,p.x+(p.x>0?-4:4))),0,s*(W+1.6));o.rotation.set(0,s>0?Math.PI:0,0);
-  q.lengan.forEach(a=>a.rotation.set(0,0,0));q.kaki.forEach(k=>k.rotation.x=0);toast('SINI, BANG!',2)}
+  q.lengan.forEach(a=>a.rotation.set(0,0,0));q.kaki.forEach(k=>k.rotation.x=0);obrol({get x(){return o.position.x},get z(){return o.position.z}},'SINI, BANG!')}
  const x=o.position.x,sisi=o.position.z<0?-1:1,tz=sisi*(W+.3);
  penerima.legs.forEach(l=>l.rotation.set(0,0,0));penerima.arms.forEach(a=>a.rotation.set(0,0,0));
  const dx=x-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),sampai=d<.1;
