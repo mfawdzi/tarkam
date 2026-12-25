@@ -2608,8 +2608,19 @@ function pose(p,arah,w){
  p.legs[1].rotation.x=pinggul;p.legs[1].lutut.rotation.x=lutut;
  p.legs[0].rotation.x=tumpu;p.legs[0].lutut.rotation.x=tekuk;
  p.arms[0].rotation.set(pinggul*.8,0,-tinggi*1.6);p.arms[1].rotation.set(-pinggul*.6,0,tinggi*1.9)}
+document.head.insertAdjacentHTML('beforeend','<style>body.akhir #shoot::after,body.akhir #dash::after,body.akhir #tackle::after{position:absolute;left:50%;top:-18px;translate:-50% 0;white-space:nowrap;font:800 12px system-ui;background:#ffd21f;color:#08163a;padding:2px 6px;border-radius:6px}body.akhir #shoot::after{content:"TENDANG"}body.akhir #dash::after{content:"SUNDUL"}body.akhir #tackle::after{content:"SALTO"}</style>');
+setInterval(()=>{window.skillAktif=!!S;document.body.classList.toggle('akhir',!!S&&S.tim===0&&S.warna===0x4fc3f7)},150);
+GERAK.forEach(g=>g[6]*=1.5); // tendangan lebih melayang
 function tembakSkill(){
  const p=S.penembak,arah=S.s;B.own=null;B.cu=null;
+ const c=S.tim===0?window.akhirSkill:null;window.akhirSkill=null;
+ if(c==='sundul'||c==='salto'){
+  P.forEach(q=>{if(q.team!==p.team&&!q.keeper)q.cd=1.2});
+  selesaiSkill();me=p;B.dariLempar=false;p.mulaiGocek=performance.now();
+  document.querySelectorAll('.komik').forEach(e=>e.remove());
+  if(c==='salto'){B.y=1.8;salto(p)}
+  else{B.y=2;kick(p,(p.team?-L:L)-B.x,(R()-.5)*(GW*1.6)-B.z,21,1);B.dariSkill=true;p.lompat=.45;say(p,'SUNDUL!')}
+  return}
  if(!p.team)me=p;
  P.forEach(q=>{if(q.team!==p.team&&!q.keeper)q.cd=1.2});
  selesaiSkill();shoot(p,.9);B.vy=1.5;B.dariSkill=true;bakar=true;guncang=.9;
@@ -2697,6 +2708,9 @@ press=function(id,down){
  if(online!==2){
   if(terbang)return;
   if(S&&id==='dash')sprint=down;
+  if(S&&S.tim===0&&S.warna===0x4fc3f7&&down&&(id==='shoot'||id==='dash'||id==='tackle')){
+   window.akhirSkill=id==='dash'?'sundul':id==='tackle'?'salto':'tendang';
+   toast(id==='dash'?'SUNDUL!':id==='tackle'?'SALTO!':'TENDANG TERBANG!',1);return}
   if(S){if(id==='shoot'&&down&&S.tim===0&&S.tunggu>0)tembakSkill();return}
   if(down&&run&&siap[0]&&pause<=0&&!stop&&!wajib&&B.own&&!B.own.team&&!B.own.keeper&&(id==='dash'||id==='tackle')){
    me=B.own;mulai(id==='dash'?'build':'tiki');return}
@@ -3645,6 +3659,13 @@ poseSalto=function(p){
  p.arms[0].rotation.z=-buka;p.arms[1].rotation.z=buka;
  p.gayaSalto=true};
 
+const updateSambut=update;
+update=function(dt){
+ if(!window.skillAktif&&!wajib&&!B.own&&B.y>.9&&B.y<2.6&&Math.abs(B.x)>L-9&&Math.abs(B.z)<GW+5&&Math.abs(B.vz)>Math.abs(B.vx)*.6&&Math.hypot(B.vx,B.vz)>4){
+  const tim=B.x>0?0:1,p=P.find(q=>q.team===tim&&!q.keeper&&q!==me&&q.cd<=0&&q.down<=0&&q.slide<=0&&!(q.salto>0)&&dist(q,B)<2.2);
+  if(p){if(R()<.4){B.dariLempar=false;salto(p)}
+   else{kick(p,(tim?-L:L)-B.x,(R()-.5)*3-B.z,19,1);p.lompat=.45;say(p,'SUNDUL!')}}}
+ updateSambut(dt)};
 const updateSebelum=update;
 update=function(dt){
  if(P.some(p=>p.salto>0&&fase(p)>.36&&fase(p)<.6))dt*=.6; // gerak lambat saat menendang
