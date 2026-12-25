@@ -406,7 +406,7 @@ function jagaSatu(p,o,dt){p.jeda=(p.jeda??.8)-dt;
  if(p.tusuk>0){p.tusuk-=dt;go(p,B.x,B.z,5.8,dt);return}
  const g={x:p.team?L:-L,z:0},d=dist(o,g)||1,k=Math.min(1.9,d)/d;
  go(p,o.x+(g.x-o.x)*k,o.z+(g.z-o.z)*k,5,dt);hadap(p,o);
- if(dist(p,o)<2&&R()<dt*.15)tackle(p)}
+ if(dist(p,o)<2&&R()<dt*.7)tackle(p)}
 function tempel(p,q,dt){const g={x:p.team?L:-L,z:0},a=dist(q,g)||1,b=dist(q,B)||1,k=[.2,.6,1][level];
  go(p,q.x+(g.x-q.x)/a*1.3+(B.x-q.x)/b*k,q.z+(g.z-q.z)/a*1.3+(B.z-q.z)/b*k,4.2,dt)}
 function update(dt){
@@ -1368,7 +1368,7 @@ function gerakPenalti(dt){if(!aksi)return;waktu+=dt;
   else{giliran=1-giliran;siap()}}}
 const frameAsli=frame;let lalu=0;
 frame=function(t){if(!aktif)return frameAsli(t);const dt=Math.min(.033,(t-lalu)/1000||0);lalu=last=t;
- pasGawang();gerakPenalti(dt);hidupkanKampung(dt,t);ren.render(scene,cam);requestAnimationFrame(frame)};
+ pasGawang();gerakPenalti(dt);hidupkanKampung(dt,t);bm.visible=true;if(!aksi)penendang().o.position.set(X-3,0,-.8);ren.render(scene,cam);requestAnimationFrame(frame)};
 el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='p3Keluar')tutup();else tendang(+b.dataset.z)});
 addEventListener('click',e=>{if(e.target.closest('[data-a="penalti"]')){e.stopPropagation();buka()}},true);
 window.aduPenalti=f=>{lanjutCup=f;document.body.classList.add('menu');buka();$('p3Keluar').style.display='none'}}
