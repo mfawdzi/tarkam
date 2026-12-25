@@ -575,8 +575,9 @@ if(dist(lawan[0],o)<3&&r<.6)obrol(acak(kawan),acak(['Awas ada lawan!','Gocek ter
 else if(Math.abs((o.team?-L:L)-o.x)<13&&r<.7)obrol(acak(kawan),'Tembak!');
 else if(bebas.length&&r<.8)obrol(acak(bebas),acak(['Sini bolanya!','Oper sini!','Kosong!']));
 else obrol(lawan[0],acak(['Jaga dia!','Tutup!','Jangan lolos!']))}
+function atasKepala(p){if(p.o){p.o.localToWorld(v3.set(0,1.95,0));v3.y+=.3}else v3.set(p.x,2.3,p.z);return v3.project(cam)}
 function tampilObrol(dt){for(const b of obrolan){b.t-=dt;const tampil=run&&b.t>0&&!(sayT>0&&sayP===b.p);b.el.hidden=!tampil;
-if(tampil){v3.set(b.p.x,2.5,b.p.z).project(cam);b.el.style.left=(v3.x+1)/2*document.body.clientWidth+'px';b.el.style.top=(1-v3.y)/2*document.body.clientHeight+'px'}}
+if(tampil){atasKepala(b.p);b.el.style.left=(v3.x+1)/2*document.body.clientWidth+'px';b.el.style.top=(1-v3.y)/2*document.body.clientHeight+'px'}}
 const lama=tahan&&performance.now()-tahan;
 if(tahan){$('pow').style.display='block';$('pow').firstChild.style.width=Math.min(1,lama/300)*100+'%'}
 $('pow').firstChild.style.background=tahan&&lama>300&&lengkung?'#4fc3f7':'';panahLengkung(lama)}
@@ -798,7 +799,7 @@ fans.forEach((f,i)=>f.position.y=.6+(pause>0?Math.abs(Math.sin(t/90+i))*.5:0));
 hidupkanKampung(dt,t);
 kamera(dt);
 $('pow').style.display=charge>=0?'block':'none';$('pow').firstChild.style.width=charge*100+'%';
-sayT-=dt;$('say').hidden=!(sayT>0&&run);if(sayT>0){v3.set(sayP.x,document.body.classList.contains('sinema')?sayP.o.position.y+2.25:2.5,sayP.z).project(cam);$('say').style.left=Math.max($('say').offsetWidth/2+4,Math.min(document.body.clientWidth-$('say').offsetWidth/2-4,(v3.x+1)/2*document.body.clientWidth))+'px';$('say').style.top=Math.max($('say').offsetHeight+document.body.clientHeight*.12,(1-v3.y)/2*document.body.clientHeight)+'px'}
+sayT-=dt;$('say').hidden=!(sayT>0&&run);if(sayT>0){atasKepala(sayP);$('say').style.left=Math.max($('say').offsetWidth/2+4,Math.min(document.body.clientWidth-$('say').offsetWidth/2-4,(v3.x+1)/2*document.body.clientWidth))+'px';$('say').style.top=Math.max($('say').offsetHeight+4,(1-v3.y)/2*document.body.clientHeight)+'px'}
 cuacaTick(dt);tampilObrol(dt);ren.render(scene,cam);if(opT0>=0)bumper();requestAnimationFrame(frame)}
 
 // opening bumper
