@@ -1507,6 +1507,58 @@ function spanduk(lebar,x,y,z,putar){papan('★ TARKAM CUP ★',lebar,lebar*.16,x
  for(const a of[-1,1])isi(cyl(.08,.08,y+1),0x7a4a22,x+Math.cos(putar)*a*lebar/2,(y+1)/2,z-Math.sin(putar)*a*lebar/2)}
 spanduk(11,1.5,3.6,-W-5.2,0);
 for(const s of[-1,1])spanduk(10,s*(L+4),3.4,0,-s*Math.PI/2);
+// ===== penonton hidup: geser, berdiri, pulang, datang =====
+{let orang=null,habis=false,lalu=performance.now();
+const t=new T.Vector3(),s=new T.Vector3(),q=new T.Quaternion(),m=new T.Matrix4();
+const kumpulkan=()=>{let geo=null,atas=-1e9;const kepala=[],hasil=[];
+ scene.updateMatrixWorld();
+ fans[0].traverse(o=>{if(o.isMesh){o.getWorldPosition(t);if(t.y>atas){atas=t.y;geo=o.geometry}}});
+ const tiap=f=>scene.traverseVisible(o=>{if(!o.isMesh)return;
+  if(o.isInstancedMesh)for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.premultiply(o.matrixWorld);f(o,i,m)}else f(o,-1,o.matrixWorld)});
+ tiap((o,i,w)=>{if(o.geometry!==geo)return;t.setFromMatrixPosition(w);
+  if((Math.abs(t.x)>L+.5||Math.abs(t.z)>W+.5)&&!kepala.some(a=>a.distanceTo(t)<.4))kepala.push(t.clone())});
+ kepala.forEach(k=>hasil.push({k,bagian:[],x:0,y:0,z:0,tx:0,ty:0,mode:'diam',tunggu:1+Math.random()*12,fase:Math.random()*6}));
+ tiap((o,i,w)=>{const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();
+  w.decompose(t,q,s);if(g.boundingSphere.radius*Math.max(s.x,s.y,s.z)>.65)return;
+  let pilih=null,jarak=.55;for(const p of hasil){const d=Math.hypot(t.x-p.k.x,t.z-p.k.z);if(d<jarak&&t.y<p.k.y+.45&&t.y>p.k.y-1.8){jarak=d;pilih=p}}
+  if(!pilih)return;
+  const asal=new T.Matrix4();if(i>=0)o.getMatrixAt(i,asal);
+  pilih.bagian.push({o,i,asal,dunia:t.clone()})});
+ return hasil};
+const taruh=p=>{for(const b of p.bagian){
+ t.copy(b.dunia);t.x+=p.x;t.y+=p.y;t.z+=p.z;
+ if(b.i<0){b.o.parent.worldToLocal(t);b.o.position.copy(t);b.o.updateMatrix()}
+ else{b.o.worldToLocal(t);m.copy(b.asal).setPosition(t);b.o.setMatrixAt(b.i,m);b.o.instanceMatrix.needsUpdate=true;b.o.frustumCulled=false}}};
+const acak=(a,b)=>a+Math.random()*(b-a);
+const pergi=p=>{p.mode='pergi';const samping=Math.abs(p.k.x)>L+.5;
+ p.tx=samping?Math.sign(p.k.x)*acak(3,6):acak(-7,7);p.tz=samping?acak(-6,6):Math.sign(p.k.z)*acak(3,6);p.ty=0;p.laju=acak(.8,1.8)};
+(function gerak(){requestAnimationFrame(gerak);
+ const kini=performance.now(),dt=Math.min(.05,(kini-lalu)/1000);lalu=kini;
+ if(!run&&!habis)return;
+ if(orang&&clock<.5){orang.forEach(p=>{p.x=p.y=p.z=0;taruh(p)});orang=null}
+ if(!orang){if(clock<1)return;orang=kumpulkan();habis=false}
+ if(pulang>=0&&!habis){habis=true;orang.forEach(p=>{const samping=Math.abs(p.k.x)>L+.5,blok=Math.abs(Math.floor((samping?p.k.z:p.k.x)/7));
+  p.tunggu=(blok%4)*1.3+acak(0,.6);p.laju=2+(blok%3)*.3;p.ty=0;if(p.mode==='hilang')p.tunggu=999;
+  p.tx=samping?Math.sign(p.k.x)*1.5:(p.k.x<0?-1:1)*(L+14)-p.k.x;
+  p.tz=samping?-W-12-p.k.z:Math.sign(p.k.z)*.8})}
+ for(const p of orang){p.tunggu-=dt;
+  if(p.tunggu<=0){
+   if(habis){if(p.mode!=='hilang')p.mode='pergi';p.tunggu=99}
+   else{const r=Math.random();p.tunggu=acak(4,14);
+    if(p.mode==='hilang'){p.mode='datang';p.y=0;p.tx=p.tz=p.ty=0}
+    else if(p.mode==='diam'){
+     if(r<.35){p.mode='geser';const samping=Math.abs(p.k.x)>L+.5,d=acak(-.6,.6);p.tx=samping?0:d;p.tz=samping?d:0;p.ty=0;p.laju=.5}
+     else if(r<.65){p.mode='berdiri';p.tx=p.x;p.tz=p.z;p.ty=p.y>.1?0:.35;p.laju=.8}
+     else if(r<.75&&orang.filter(a=>a.mode!=='diam').length<orang.length*.25)pergi(p)}
+    else if(p.mode!=='pergi'&&p.mode!=='datang')p.mode='diam'}}
+  if(p.mode==='diam'||p.mode==='hilang')continue;
+  const dx=p.tx-p.x,dz=(p.tz||0)-p.z,d=Math.hypot(dx,dz),jalan=Math.min(d,(p.laju||1.2)*dt);
+  if(d>.02){p.x+=dx/d*jalan;p.z+=dz/d*jalan;p.fase+=dt*9;p.y=Math.abs(Math.sin(p.fase))*.09}
+  else{p.y+=((p.ty||0)-p.y)*Math.min(1,dt*5);
+   if(p.mode==='pergi'){p.mode='hilang';p.tunggu=habis?999:acak(5,15);p.y=-20}
+   else if(p.mode==='datang'&&Math.abs(p.y)<.02){p.mode='diam';p.y=0}}
+  taruh(p)}})();}
+
 // satukan penonton diam supaya tetap ringan di HP
 {const kumpul=new Map();grup.updateMatrixWorld(true);
  diam.forEach((p,i)=>{const semua=[];p.o.traverse(m=>{let gerak=false;for(let a=m.parent;a;a=a.parent)if(p.lengan.includes(a))gerak=true;
@@ -2618,8 +2670,8 @@ function tembakSkill(){
   P.forEach(q=>{if(q.team!==p.team&&!q.keeper)q.cd=1.2});
   selesaiSkill();me=p;B.dariLempar=false;p.mulaiGocek=performance.now();
   document.querySelectorAll('.komik').forEach(e=>e.remove());
-  if(c==='salto'){B.y=1.8;salto(p)}
-  else{B.y=2;kick(p,(p.team?-L:L)-B.x,(R()-.5)*(GW*1.6)-B.z,21,1);B.dariSkill=true;p.lompat=.45;say(p,'SUNDUL!')}
+  if(c==='salto'){B.y=1.8;salto(p);window.apiSalto=p}
+  else{B.y=2;kick(p,(p.team?-L:L)-B.x,(R()-.5)*(GW*1.6)-B.z,21,1);B.dariSkill=true;p.lompat=.45;say(p,'SUNDUL!');bakar=true;guncang=.9}
   return}
  if(!p.team)me=p;
  P.forEach(q=>{if(q.team!==p.team&&!q.keeper)q.cd=1.2});
@@ -2658,6 +2710,7 @@ function redupkan(){                         // latar digelapkan supaya apinya m
 (function kobar(kini){
  requestAnimationFrame(kobar);
  const dt=Math.min(.05,((kini||0)-lalu)/1000||0);lalu=kini||0;
+ const s=window.apiSalto;if(s){if(s.sudah){bakar=true;guncang=.9;window.apiSalto=null}else if(!(s.salto>0))window.apiSalto=null}
  if(online!==2&&bakar){
   if(pause>0){meledak();bakar=false}            // gol: api meledak di jaring
   else if(clock<.5||!run||B.own||Math.hypot(B.vx,B.vz)<6)bakar=false}
