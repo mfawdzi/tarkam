@@ -147,7 +147,7 @@ new MutationObserver(()=>{const kini=t.textContent;if(kini===lama)return;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),R=Math.random,T=THREE,L=22,W=14,GW=3.5;
-const ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,1.4));ren.shadowMap.enabled=true;document.body.prepend(ren.domElement);
+const ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,1));ren.shadowMap.enabled=true;document.body.prepend(ren.domElement);
 const scene=new T.Scene();scene.background=new T.Color(0xf2a65a);scene.fog=new T.Fog(0xf2a65a,45,95);
 const cam=new T.PerspectiveCamera(40,1,.1,200);
 function resize(){const w=document.body.clientWidth,h=document.body.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.fov=cam.aspect<1?62:40;cam.updateProjectionMatrix()}
@@ -1451,6 +1451,7 @@ const baju=[0xf2c230,0xeeeeee,0x6ab7e8,0x7bbf5a,0xe86a8a,0xd32f2f,0x8e44ad,0x008
 function orangnya(x,z,gaya,c){const o=new T.Group();o.position.set(x,0,z);grup.add(o);
  const jk=gaya==='jongkok',m=manusia(o,{baju:c,skala:.88,pasang:isi,hidup:!jk});
  if(jk){m.o.position.y=-.36;m.legs.forEach(k=>{k.rotation.x=-1.5;k.lutut.rotation.x=1.5})}
+ m.o.children.forEach(a=>{const g=a.geometry&&a.geometry.parameters;if(g&&(g.radius<.06||g.radiusTop<.03))a.visible=false});
  return{o,atas:m.o,lengan:m.arms,kaki:m.legs,fase:R()*6}}
 const diam=[],jalanJalan=[];
 // penonton sisi seberang: barisan jongkok di depan, berdiri di belakang
@@ -1496,7 +1497,7 @@ hidupkanKampung=function(dt,t){hidupAsli(dt,t);grup.visible=jenis==='turnamen';i
 // penonton keliling lapangan
 for(const s of[-1,1])for(let z=-W-1;z<=W+1;z+=1.25)for(const jk of[true,false]){
  const p=orangnya(s*(L+(jk?2.4:3.4))+R()*.25,z+R()*.4+(jk?0:.6),jk?'jongkok':'berdiri',baju[Math.random()*8|0]);p.o.rotation.y=-s*Math.PI/2;diam.push(p)}
-for(let x=-L;x<=L;x+=1.5){const p=orangnya(x+R()*.4,W+3.3+R()*.3,'berdiri',baju[Math.random()*8|0]);p.o.rotation.y=Math.PI;diam.push(p)}
+for(let x=-L;x<=L;x+=3){const p=orangnya(x+R()*.4,W+3.3+R()*.3,'berdiri',baju[Math.random()*8|0]);p.o.rotation.y=Math.PI;diam.push(p)}
 jalanJalan.forEach(p=>{if(p.o.position.z>0)p.o.position.z=W+4.8});
 // spanduk TARKAM CUP di seberang lapangan dan di belakang kedua gawang
 function spanduk(lebar,x,y,z,putar){papan('★ TARKAM CUP ★',lebar,lebar*.16,x,y,z,'#c62828');grup.children[grup.children.length-1].rotation.y=putar;
@@ -2108,6 +2109,7 @@ update=function(dt){
  up(dt);
  const save=(!pegang&&B.own&&B.own.keeper&&laju>9)||(sayT>say0&&sayP&&sayP.keeper&&$('say').textContent==='TEPIS!');
  if(save&&B.dariSkill&&!tunda){tunda=.8;B.dariSkill=false}
+ if(window.bukaBaju)tunda=0;
  if(tunda){tunda-=dt;if(tunda<=0){tunda=0;if(pause<=0&&rekaman.length>30){simpan={f:rekaman.slice(-45),asli:foto(),t:0};sayT=0}}}
  P.forEach((p,i)=>{
   p.legs[0].lutut.rotation.x=p.legs[1].lutut.rotation.x=0;
@@ -2369,6 +2371,20 @@ function aturBebas(dt){
  }
 }
 
+// sentuh layar saat lemparan / free kick: oper ke teman terdekat dari jari
+document.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button,input,#joy,#menu'))return;
+ if(!run||jeda||pause>0||stop||online===2||!wajib||!(wajib.lempar||wajib.bebas)||wajib.p!==me||B.own!==me)return;
+ const r=ren.domElement.getBoundingClientRect();let q,jarak=90;
+ for(const a of P){if(a===me||a.team!==me.team||a.keeper)continue;
+  v3.set(a.x,1.2,a.z).project(cam);if(v3.z>1)continue;
+  const d=Math.hypot(r.left+(v3.x+1)/2*r.width-e.clientX,r.top+(1-v3.y)/2*r.height-e.clientY);
+  if(d<jarak){jarak=d;q=a}}
+ if(!q)return;
+ const p=me,lempar=wajib.lempar;
+ kick(p,q.x-p.x,q.z-p.z,Math.min(20,7+dist(p,q)*.85),1);
+ if(lempar)B.y=1.9;
+ B.untuk=q;B.sampai=clock+2.2;me=q;wajib=null});
 // --- sambungkan ke tombol dan loop game ---
 const tekanLama=press;
 press=function(id,down){
@@ -2940,7 +2956,7 @@ update=function(dt){
   if(clock<durasi){jalankanGaris(dt);return}
   GR=null}
  updateLama(dt);
- if(GR)tungguOper(dt);
+ if(GR&&GR.fase===2)tungguOper(dt);
 };
 
 // --- selebrasi SIUUU ---
