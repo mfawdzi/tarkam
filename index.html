@@ -269,7 +269,7 @@ ren.render=(sc3,c3)=>{const kini=performance.now(),asal=[];
    b.tekuk[i]+=(mau-b.tekuk[i])*Math.min(1,dt*14);
    if(!p.lutut.rotation.x){p.lutut.rotation.x=b.tekuk[i];asal.push(p.lutut)}});
   b.arms.forEach(p=>{const r=p.rotation,angkat=Math.abs(r.x)>1.1||Math.abs(r.z)>1;
-   p.siku.rotation.x=angkat?-.2:-.25-Math.min(1,Math.abs(r.x))*.9})}
+   p.siku.rotation.x=p.siku.kunci??(angkat?-.2:-.25-Math.min(1,Math.abs(r.x))*.9)})}
  gambarAsli(sc3,c3);
  for(const l of asal)l.rotation.x=0};
 for(const t of[0,1]){const s=t?1:-1;kid(t,s*21,0,true);[[14,-5],[13,6],[6,-8],[2,3]].forEach(a=>kid(t,s*a[0],a[1]))}
@@ -3661,7 +3661,9 @@ const botol=P.map(()=>{const g=new T.Group();benda(new T.CylinderGeometry(.09,.0
 const galon=new T.Group();benda(new T.BoxGeometry(1.1,.6,.7),0x7a4a22,.3,galon);benda(new T.CylinderGeometry(.3,.3,.75,14),0x4fc3f7,.98,galon);
 galon.position.set(0,0,-W-.8);galon.visible=false;scene.add(galon);
 const tepi=(p,i)=>[(p.team?1:-1)*(1.2+i%5*1.4),-W+.3];
-const lurus=()=>P.forEach(p=>{p.salto=p.slide=p.down=0;p.o.visible=true;p.o.rotation.set(0,0,0);[...p.legs,...p.arms].forEach(a=>a.rotation.set(0,0,0))});
+const krat=P.map(()=>{const g=new T.Group();benda(new T.BoxGeometry(.34,.26,.34),0x7a4a22,.13,g);g.visible=false;scene.add(g);return g});
+const lurus=()=>P.forEach((p,i)=>{p.salto=p.slide=p.down=0;p.o.visible=true;p.o.position.y=0;p.o.rotation.set(0,0,0);[...p.legs,...p.arms].forEach(a=>a.rotation.set(0,0,0));
+ p.legs.forEach(l=>l.lutut.rotation.x=0);p.arms.forEach(a=>delete a.siku.kunci);krat[i].visible=false;scene.add(botol[i]);botol[i].visible=false});
 function hentikanMinum(){if(!A)return;A=null;window.bukaBaju=null;lurus();botol.forEach(b=>b.visible=false);galon.visible=false;
  ring.visible=bm.visible=true;tulisJudul('');document.body.classList.remove('sinema');resize()}
 window.turunMinum=(teks,kembali,lanjut)=>{hentikanMinum();A={f:0,t:0,kembali,lanjut};
@@ -3669,15 +3671,38 @@ window.turunMinum=(teks,kembali,lanjut)=>{hentikanMinum();A={f:0,t:0,kembali,lan
  lewati.style.display=layarGol.style.display='none';emak1.o.visible=emak2.o.visible=false;
  lurus();ring.visible=bm.visible=false;galon.visible=true;
  $('toast').textContent='';tulisJudul(teks);document.body.classList.add('sinema');window.bukaBaju=jalanMinum;beep(700,.8)};
+// tiap pemain: [kecepatan datang, 1 = duduk selonjoran]
+const GAYA=[[5,0],[8,1],[3,0],[6.5,1],[3.6,0]];
+const arahSedot=new T.Vector3(-.9,.13,.4).normalize(),sumbuY=new T.Vector3(0,1,0);
+function poseMinum(p,i,t){
+ const duduk=GAYA[i%5][1],b=botol[i];
+ const jongkok=mulus(.3,1,t)*(1-mulus(1.2,1.9,t)),selonjor=duduk?mulus(1.9,2.8,t):0,mulai=duduk?3:2.1;
+ const u=(t-mulai)%3.2,teguk=t<mulai?0:mulus(0,.5,u)*(1-mulus(2,2.5,u));
+ p.o.position.y=-.49*jongkok-.57*selonjor;
+ p.legs.forEach((l,j)=>{l.rotation.x=-1.35*jongkok-1.57*selonjor+(j?.05:-.05)*selonjor;l.lutut.rotation.x=2.5*jongkok||.01});
+ const ambil=mulus(.3,1,t),angkat=mulus(1,1.8,t),campur=(a,c,d)=>antara(antara(antara(0,a,ambil),c,angkat),d,teguk);
+ const kanan=p.arms[1],kiri=p.arms[0];
+ kanan.rotation.set(campur(-.4,-.25,-1.5),0,campur(0,0,-.46));
+ kanan.siku.kunci=kanan.siku.rotation.x=campur(0,-1.2,-.8);
+ kiri.rotation.set(.65*selonjor,0,-.15*selonjor);
+ if(selonjor)kiri.siku.kunci=0;
+ const taruhan=new T.Vector3(.39,.43,.3).applyAxisAngle(sumbuY,p.o.rotation.y).add(new T.Vector3(p.x,0,p.z));
+ krat[i].visible=true;krat[i].position.set(taruhan.x,0,taruhan.z);b.visible=true;
+ if(t<1){scene.add(b);b.position.copy(taruhan);b.quaternion.identity()}
+ else{kanan.siku.add(b);b.position.set(0,-.3,0);
+  const tegak=sumbuY.clone().applyQuaternion(kanan.quaternion.clone().multiply(kanan.siku.quaternion).invert());
+  b.quaternion.setFromUnitVectors(sumbuY,tegak.lerp(arahSedot,teguk).normalize())}}
 function jalanMinum(dt){A.t+=dt;let sampai=true;
+ A.s=A.s||P.map(()=>-1);
  P.forEach((p,i)=>{
-  if(A.f!==1){const[x,z]=A.f?[p.hx,p.hz]:tepi(p,i);if(!jalan(p,x,z,7,dt))sampai=false;return}
-  p.dx=0;p.dz=1;gerak(p,p.x,p.z,dt);
-  const k=mulus(.3,1,A.t)*(1-mulus(3.3,3.9,A.t));
-  p.arms[0].rotation.x=p.arms[1].rotation.x=-2.3*k;
-  botol[i].visible=true;botol[i].position.set(p.x,antara(.95,1.62,k),p.z+.42);botol[i].rotation.x=-1.3*k});
- if(A.f===0&&(sampai||A.t>7)){P.forEach((p,i)=>[p.x,p.z]=tepi(p,i));A.f=1;A.t=0;say(P[4],'Seger!')}
- else if(A.f===1&&A.t>4){botol.forEach(b=>b.visible=false);
+  if(A.f===2){if(!jalan(p,p.hx,p.hz,7,dt))sampai=false;return}
+  if(A.s[i]<0){const[x,z]=tepi(p,i);
+   if(!jalan(p,x,z,GAYA[i%5][0]*(p.team?.9:1),dt)){sampai=false;return}
+   p.x=x;p.z=z;A.s[i]=0}
+  A.s[i]+=dt;const serong=GAYA[i%5][1]?(p.team?-.9:.9):0;p.dx=Math.sin(serong);p.dz=Math.cos(serong);gerak(p,p.x,p.z,dt);poseMinum(p,i,A.s[i])});
+ if(A.f===0&&(sampai||A.t>10)){
+  P.forEach((p,i)=>{if(A.s[i]<0){[p.x,p.z]=tepi(p,i);A.s[i]=0}});A.f=1;A.t=0;say(P[4],'Seger!')}
+ else if(A.f===1&&A.t>5){lurus();
   if(!A.kembali)return tamatMinum();
   A.f=2;A.t=0;sayT=0;tulisJudul('LANJUT BABAK 2')}
  else if(A.f===2&&(sampai||A.t>7))tamatMinum()}
