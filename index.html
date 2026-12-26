@@ -1603,10 +1603,10 @@ const pergi=p=>{p.mode='pergi';const samping=Math.abs(p.k.x)>L+.5;
  p.tx=samping?Math.sign(p.k.x)*acak(3,6):acak(-7,7);p.tz=samping?acak(-6,6):Math.sign(p.k.z)*acak(3,6);p.ty=0;p.laju=acak(.8,1.8)};
 (function gerak(){requestAnimationFrame(gerak);
  const kini=performance.now(),dt=Math.min(.05,(kini-lalu)/1000);lalu=kini;
- if(!run&&!habis)return;
+ if(!run&&!habis&&!window.bubar)return;
  if(orang&&clock<.5){orang.forEach(p=>{p.x=p.y=p.z=0;taruh(p)});orang=null}
  if(!orang){if(clock<1)return;orang=kumpulkan();habis=false}
- if(pulang>=0&&!habis){habis=true;orang.forEach(p=>{const samping=Math.abs(p.k.x)>L+.5,blok=Math.abs(Math.floor((samping?p.k.z:p.k.x)/7));
+ if((pulang>=0||window.bubar)&&!habis){habis=true;orang.forEach(p=>{const samping=Math.abs(p.k.x)>L+.5,blok=Math.abs(Math.floor((samping?p.k.z:p.k.x)/7));
   p.tunggu=(blok%4)*1.3+acak(0,.6);p.laju=2+(blok%3)*.3;p.ty=0;if(p.mode==='hilang')p.tunggu=999;
   p.tx=samping?Math.sign(p.k.x)*1.5:(p.k.x<0?-1:1)*(L+14)-p.k.x;
   p.tz=samping?-W-12-p.k.z:Math.sign(p.k.z)*.8})}
@@ -3327,7 +3327,7 @@ function mulai(menang){siapkan();menangKita=menang;sedih=menang?SEDIH:0;awal=sem
  P.forEach((p,i)=>{p.o.visible=true;taruh(p,CX+(i%5-2)*2.6,i<5?CZ+5:CZ+9);p.legs.forEach(l=>l.rotation.set(0,0,0));tangan(p,0,0)})}
 function sudahi(){if(u<0)return;u=-1;tombolLewati.style.display='none';balonJuara.forEach(el=>el.hidden=true);
  [piala,amplop,embik.o,...panitia.map(q=>q.o),...hujanKertas,...air].forEach(m=>m.visible=false);
- P.forEach(p=>{p.o.rotation.set(0,0,0);p.o.position.y=0;p.legs.forEach(l=>l.rotation.set(0,0,0));tangan(p,0,0)});bm.visible=true;
+ P.forEach(p=>{p.o.rotation.set(0,0,0);p.o.position.y=0;p.legs.forEach(l=>{l.rotation.set(0,0,0);l.lutut.rotation.x=0});tangan(p,0,0)});bm.visible=true;
  akhir.style.display='flex';putar=cuplikan}
 tombolLewati.onclick=sudahi;
 const BABAK=[[0,'JUARA!!!'],[4,'SALAM SPORTIVITAS'],[8,'HADIAH: PIALA, KAMBING + AMPLOP'],[13,'ANGKAT PIALANYA!'],[18.5,'ARAK KELILING KAMPUNG!']];
@@ -3361,7 +3361,34 @@ function jatuh(){const t=sedih,ke=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),dud
   korban.arms[1].rotation.x=-1.5*ke(5.4,6)}
  const sudut=1.3-ke(0,SEDIH)*.5;
  cam.position.set(a.x+Math.sin(sudut)*6,2.8,a.z+.7+Math.cos(sudut)*6);cam.lookAt(a.x,.7,a.z+.7)}
-function upacara(dt){if(sedih<SEDIH){sedih+=dt;return jatuh()}u+=dt;if(u<LARI)return lari();balonJuara.forEach(el=>el.hidden=true);if(u>LARI+LAMA)return sudahi();
+// [t, condong badan, tinggi pinggul, geser pinggul, kaki, lutut, lengan]
+const F=[[0,0,.7,0,0,.01,0],[1,-.35,.2,-.7,-1.25,1.2,0],[2,-1.57,.22,-.7,0,.01,0],[4.8,-1.57,.22,-.7,0,.01,0],
+ [5.5,-1.57,.22,-.7,0,.01,-1.5],[6.5,-.35,.2,-.7,-1.25,1.2,-1.6],[7.5,.45,.42,-.35,-1.6,1.9,-1.3],[8.5,0,.7,0,0,.01,-1.2]];
+function kalahPulang(dt){u+=dt;const t=u,Z=1.5,k=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+ [piala,amplop,embik.o].forEach(m=>m.visible=false);
+ let n=0;while(n<F.length-2&&t>F[n+1][0])n++;
+ const a=F[n],b=F[n+1],m=k(a[0],b[0]),e=m*m*(3-2*m),[r,hy,dz,kaki,lutut,lengan]=a.slice(1).map((v,j)=>v+(b[j+1]-v)*e);
+ const salam=t>=8.5&&t<9.8?Math.sin(t*10)*.18:0;
+ for(let i=0;i<5;i++){const p=semua[i],q=semua[i+5],x=(i-2)*3;
+  p.o.visible=true;
+  if(t<9.8){ // jatuh, berbaring, lalu bangun bertahap
+   p.o.position.set(x,hy-.7*Math.cos(r),Z+dz-.7*Math.sin(r));p.o.rotation.set(r,0,0);
+   p.legs.forEach(l=>{l.rotation.set(kaki,0,0);l.lutut.rotation.x=lutut});tangan(p,0,0);p.arms[1].rotation.x=lengan+salam}
+  else{ // berbalik lalu berjalan meninggalkan lapangan
+   const z=Z-Math.max(0,t-10.4)*2,ayun=t>10.4?Math.sin(t*6+i)*.55:0;
+   taruh(p,x,z,Math.abs(ayun)*.07,Math.PI*k(9.8,10.6));
+   p.legs.forEach((l,j)=>{l.rotation.set(j?-ayun:ayun,0,0);l.lutut.rotation.x=0});
+   tangan(p,0,0);p.arms.forEach((l,j)=>l.rotation.x=(j?ayun:-ayun)*.7);p.o.visible=z>-W-3.5}
+  const maju=k(2,4.5),ulur=k(4.6,5.4)*(1-k(9.8,10.4)),jalanQ=(maju>0&&maju<1)||(t>6.5&&t<8.5);
+  q.o.visible=true;taruh(q,x+.78,Z+3.5-2.5*maju+.35*k(6.5,8.5),0,Math.PI);
+  q.o.rotation.x=-.35*k(4.6,5.4)*(1-k(6.5,8.5));
+  q.legs.forEach((l,j)=>{l.rotation.set(jalanQ?Math.sin(t*8+j*3.14)*(maju<1?.6:.25):0,0,0);l.lutut.rotation.x=0});
+  tangan(q,0,0);q.arms[1].rotation.x=-1.4*ulur+salam*ulur}
+ if(t>9)window.bubar=true;
+ const jauh=k(9.5,13),sudut=.9-.5*k(0,9.5),jarak=9+4*jauh;
+ cam.position.set(Math.sin(sudut)*jarak,2.6+2*jauh,Z+Math.cos(sudut)*jarak);cam.lookAt(0,.8,Z-4*jauh);
+ if(t>21)sudahi()}
+function upacara(dt){if(!menangKita)return kalahPulang(dt);if(sedih<SEDIH){sedih+=dt;return jatuh()}u+=dt;if(u<LARI)return lari();balonJuara.forEach(el=>el.hidden=true);if(u>LARI+LAMA)return sudahi();
  const P=menangKita?semua:[...semua.slice(5,10),...semua.slice(0,5)];
  if(BABAK[babakU]&&u-LARI>=BABAK[babakU][0]){toast(BABAK[babakU][1],3);teriak(BABAK[babakU][1]);beep(500+babakU*120,.3);babakU++}
  const juara=P.slice(0,5),kalah=P.slice(5,10),kapten=P[4],t=u-LARI;
@@ -3409,7 +3436,12 @@ function upacara(dt){if(sedih<SEDIH){sedih+=dt;return jatuh()}u+=dt;if(u<LARI)re
 
 const hidupLama=hidupkanKampung;let tampil=false;
 hidupkanKampung=function(dt,t){hidupLama(dt,t);if(run)tampil=!!final();ramai.visible=jenis==='turnamen'&&tampil;
- const heboh=pause>0||u>=0;gelombang.forEach(({g},i)=>g.position.y=Math.abs(Math.sin(t/(heboh?95:600)+i*1.1))*(heboh?.4:.04))};
+ const heboh=(pause>0||u>=0)&&!window.bubar;gelombang.forEach(({g},i)=>g.position.y=window.bubar?0:Math.abs(Math.sin(t/(heboh?95:600)+i*1.1))*(heboh?.4:.04));
+ if(window.bubar||window.bubarT){window.bubarT=window.bubar?window.bubarT||t:0;const s=window.bubarT?(t-window.bubarT)/1000:0; // penonton tambahan pulang
+  for(const{g}of gelombang)for(const m of g.children){const a=m.instanceMatrix.array,o=m.userData.asal||(m.userData.asal=a.slice());
+   for(let i=0;i<a.length;i+=16){const x=o[i+12],z=o[i+14],samping=Math.abs(x)>L+3.8,d=Math.max(0,s-Math.abs(samping?z:x)*.15)*2.2;
+    a[i+12]=x+(samping?Math.sign(x)*d:0);a[i+14]=z+(samping?0:Math.sign(z)*d);a[i+13]=d>9?-20:o[i+13]+Math.abs(Math.sin(d*5))*.08}
+   m.instanceMatrix.needsUpdate=true}}};
 const kameraLama=kamera;
 kamera=function(dt){kameraLama(dt);tickSawer(dt);if(u>=0)upacara(dt)};
 const cuplikanLama=mulaiCuplikan;
@@ -3419,7 +3451,7 @@ const pulangBiasa=mulaiPulang;
 mulaiPulang=function(){if(online||!final()||sc[0]===sc[1])return pulangBiasa();
  run=false;stop=true;ring.visible=false;charge=-1;sprint=false;beep(700,.8);mulaiCuplikan()};
 const resetLama=resetCuplikan;
-resetCuplikan=function(){sudahi();stopSawer();tampil=false;resetLama()};
+resetCuplikan=function(){window.bubar=false;sudahi();stopSawer();tampil=false;resetLama()};
 }
 </script>
 <script>
