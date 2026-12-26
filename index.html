@@ -155,13 +155,17 @@ new MutationObserver(()=>{const kini=t.textContent;if(kini===lama)return;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),R=Math.random,T=THREE,L=22,W=14,GW=3.5;
-const ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,1));ren.shadowMap.enabled=true;document.body.prepend(ren.domElement);
+const GRAFIS=[{nama:'Biasa',rasio:.8,bayang:0},{nama:'Sedang',rasio:1.25,bayang:1024},{nama:'Tinggi',rasio:2,bayang:2048}];
+let grafis=2;try{const v=localStorage.getItem('grafis');if(GRAFIS[v])grafis=+v}catch(e){}
+const ren=new T.WebGLRenderer({antialias:grafis>0});ren.shadowMap.enabled=true;document.body.prepend(ren.domElement);
 const scene=new T.Scene();scene.background=new T.Color(0xf2a65a);scene.fog=new T.Fog(0xf2a65a,45,95);
 const cam=new T.PerspectiveCamera(40,1,.1,200);
 function resize(){const w=document.body.clientWidth,h=document.body.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.fov=cam.aspect<1?62:40;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 scene.add(new T.HemisphereLight(0xffd9a8,0x6b4a2a,.75));
-const sun=new T.DirectionalLight(0xffa64d,.95);sun.position.set(-24,16,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+const sun=new T.DirectionalLight(0xffa64d,.95);sun.position.set(-24,16,10);function pasangGrafis(){const q=GRAFIS[grafis];ren.setPixelRatio(Math.min(devicePixelRatio,q.rasio));sun.castShadow=q.bayang>0;
+ if(q.bayang){sun.shadow.mapSize.set(q.bayang,q.bayang);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}
+pasangGrafis();
 Object.assign(sun.shadow.camera,{left:-32,right:32,top:24,bottom:-24,far:80});scene.add(sun);
 const mat=c=>new T.MeshLambertMaterial({color:c});
 function mesh(g,c,x=0,y=0,z=0,p=scene){const m=new T.Mesh(g,typeof c=='number'?mat(c):c);m.position.set(x,y,z);m.castShadow=true;p.add(m);return m}
@@ -756,7 +760,7 @@ else if(nama==='liga')h=`<h2>LIGA TARKAM</h2><div id="ligaIsi"></div>${bawah('ta
 else if(nama==='atur')h=`<h2>PENGATURAN</h2><div class="baris">${tb('suara','Suara: '+(suara?'Nyala':'Mati'))+tb('klik','Suara klik: '+(klikVol?klikVol*100+'%':'Mati'))}${tb('opening','Opening: '+(opening?'Tampil':'Lewati'))}${tb('tentang','ℹ️ Tentang')}</div>${bawah('utama')}`;
 else if(nama==='kampung')h=`<h2>PERTANDINGAN KAMPUNG</h2>${nama_}<div class="baris">Lawan ${KAMPUNG.filter(k=>k!==set.kita).map(k=>tb('lawan:'+k,k,k===set.lawan?'pilih':'')).join('')}</div>${opsi}${bawah('match',tb('tanding','KICK OFF ›','main'))}`;
 else if(nama==='sahabat')h=`<h2>PERSAHABATAN</h2>${nama_}<div class="ubin">${[['Kampung Seberang',0],['Kampung Hilir',1],['Dusun Bambu',2]].map(([k,l])=>kartu(`tandang:${k}:${l}`,k,'Kekuatan: '+LEVEL[l])).join('')}</div>${opsi}${bawah('match')}`;
-else if(nama==='turnamen')h=`<h2>ATUR TURNAMEN</h2>${nama_}<div class="baris">${[2,4,8].map(n=>tb('jumlah:'+n,n+' tim',n===set.jumlah?'pilih':'')).join('')}<small>Pilih ${set.jumlah-1} lawan (${set.peserta.length} dipilih)</small></div><div class="baris">${[...new Set([...KAMPUNG,...set.peserta])].filter(k=>k!==set.kita).map(k=>tb('ikut:'+k,k,set.peserta.includes(k)?'pilih':'')).join('')}</div><div class="baris"><input id="namaBaru" placeholder="Kampung lain" maxlength="16">${tb('tambah','+ Tambah')}</div>${opsi}${bawah('tarkam',tb('mulaiCup','MULAI ›','main'))}`;
+else if(nama==='turnamen')h=`<h2>ATUR TURNAMEN</h2>${nama_}<div class="baris">${[2,4,8,16,32].map(n=>tb('jumlah:'+n,n+' tim',n===set.jumlah?'pilih':'')).join('')}<small>Pilih ${set.jumlah-1} lawan (${set.peserta.length} dipilih)</small></div><div class="baris">${[...new Set([...KAMPUNG,...set.peserta])].filter(k=>k!==set.kita).map(k=>tb('ikut:'+k,k,set.peserta.includes(k)?'pilih':'')).join('')}</div><div class="baris"><input id="namaBaru" placeholder="Kampung lain" maxlength="16">${tb('tambah','+ Tambah')}</div>${opsi}${bawah('tarkam',tb('mulaiCup','MULAI ›','main'))}`;
 else if(nama==='bagan')h=`<h2>${cup.juara?'JUARA: '+cup.juara:cup.gugur?'KAMU TERSINGKIR':cup.tim.length===2?'FINAL':'BABAK '+cup.tim.length+' BESAR'}</h2>${cup.hasil.map(r=>`<div>${r}</div>`).join('')}${cup.juara||cup.gugur?'':`<div class="baris">Jadwal: ${cup.tim.map((t,i)=>i%2?'':`<button>${t} vs ${cup.tim[i+1]}</button>`).join('')}</div>`}${bawah('tarkam',cup.juara||cup.gugur?tb('cupBaru','Turnamen baru','main'):tb('tandingCup','MAIN ›','main')+tb('roomCup','MAIN BERDUA (ROOM)','main'))}`;
 utama.innerHTML=h}
 function tanding(j,lawan,level_){jenis=j;lawan=lawan||'Lawan';set.lawan=lawan;level=level_;durasi=set.lama;aturCuaca(set.cuaca);
@@ -3401,7 +3405,11 @@ layar=function(nama){layarAtur(nama);if(nama!=='atur')return;
  st.style.display='none';
  const isi=()=>{t.innerHTML=`<span style="pointer-events:none">Strategi tim</span><b style="pointer-events:none">‹ ${st.querySelector('.pilih').textContent} ›</b>`};
  t.onclick=()=>{const i=pilihan.findIndex(b=>b.classList.contains('pilih'));pilihan[(i+1)%pilihan.length].click();isi()};
- isi();baris.append(t)};
+ isi();baris.append(t);
+ const tg=document.createElement('button');
+ const isiGrafis=()=>{tg.innerHTML=`<span style="pointer-events:none">Grafis</span><b style="pointer-events:none">‹ ${GRAFIS[grafis].nama} ›</b>`};
+ tg.onclick=()=>{grafis=(grafis+1)%GRAFIS.length;try{localStorage.setItem('grafis',grafis)}catch(e){}pasangGrafis();isiGrafis()};
+ isiGrafis();baris.append(tg)};
 }
 </script>
 <style>#ligaIsi{display:flex;flex-direction:column;align-items:center;gap:.5em}#utama #ligaIsi input{width:15em;padding:.45em .8em}#ligaIsi button{padding:.45em 1em;background:#ffffff26}</style>
@@ -3512,6 +3520,43 @@ utama.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)re
 LAMA*/
 const pendek=n=>n?n.replace(/^Kampung /,''):'?';
 const gas=(attr,kita,lawan)=>`<button ${attr} class="gas aktif">GAS MAIN<br><small>${kita} vs ${lawan}</small></button>`;
+// ===== poster Grand Final =====
+const lambang=(nama,w1,w2,isi)=>`<svg viewBox="0 0 100 112"><path d="M8 14L50 4l42 10v44c0 26-20 42-42 50C28 100 8 84 8 58z" fill="${w1}" stroke="${w2}" stroke-width="5"/>${isi}<rect x="12" y="20" width="76" height="24" fill="${w1}"/><text x="50" y="38" text-anchor="middle" font-size="17" font-weight="900" fill="#fff"${nama.length>7?' textLength="70" lengthAdjust="spacingAndGlyphs"':''}>${nama}</text></svg>`;
+const kartuFinal=(nama,kelas,w1,w2,isi)=>`<div class="pfKartu ${kelas}">${lambang(pendek(nama),w1,w2,isi)}<b>${pendek(nama)}</b></div>`;
+const posterFinal=(attr,kita,lawan)=>`<div class="pf">${'<i></i>'.repeat(14)}<div class="pfAtas">`
+ +kartuFinal(kita,'kiri','#b3202a','#f4c542','<path d="M31 44h8v50l-8-7zM47 44h8v60l-5 2-3-1zM63 44h8v43l-8 7z" fill="#fff"/><circle cx="50" cy="72" r="14" fill="#fff" stroke="#7a1018" stroke-width="3"/><path d="M50 65l7 5-3 8h-8l-3-8z" fill="#7a1018"/>')
+ +`<div class="pfTengah"><svg viewBox="0 0 100 100"><path d="M27 18H10c0 22 10 32 25 34M73 18h17c0 22-10 32-25 34" fill="none" stroke="#e0a21a" stroke-width="6"/><path d="M24 8h52v26c0 22-12 36-26 36S24 56 24 34z" fill="#ffd24a" stroke="#a86a00" stroke-width="3"/><path d="M44 70h12l4 16H40z" fill="#e0a21a"/><rect x="30" y="86" width="40" height="11" rx="3" fill="#ffd24a"/><path d="M34 15v19c0 10 4 19 9 24" fill="none" stroke="#fff9" stroke-width="5" stroke-linecap="round"/></svg><em>VS</em><span>GRAND FINAL</span></div>`
+ +kartuFinal(lawan,'kanan','#12509e','#dbe7f5','<path d="M50 46l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="#fff"/>')
+ +`</div><button ${attr} class="pfGas">▶ GAS MAIN !<small>${pendek(kita)} vs ${pendek(lawan)}</small></button><span class="pfKick">⏱ KICK-OFF</span></div>`;
+document.head.insertAdjacentHTML('beforeend',`<style>
+#utama #ligaBagan .pf{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;font-size:min(2.6vmin,1.7vw);color:#fff;background:radial-gradient(circle at 6% 4%,#fff 0,#cfe4ff66 4%,#0000 16%),radial-gradient(circle at 94% 4%,#fff 0,#cfe4ff66 4%,#0000 16%),linear-gradient(90deg,#0000 49.8%,#ffffff55 49.8% 50.2%,#0000 50.2%) bottom/100% 48% no-repeat,linear-gradient(#0000 52%,#0a1a3acc),linear-gradient(#0b1f45 0,#1d3d6b 34%,#22314f 46%,#0000 46%),repeating-linear-gradient(90deg,#1f6b33 0 8%,#24773a 8% 16%)}
+.pf>i{position:absolute;width:.5em;height:1.1em;background:#f4c542;left:7%;top:14%;rotate:35deg;opacity:.85}
+.pf>i:nth-of-type(2){left:18%;top:72%;rotate:-50deg}.pf>i:nth-of-type(3){left:29%;top:8%;rotate:70deg}.pf>i:nth-of-type(4){left:39%;top:61%;rotate:15deg}.pf>i:nth-of-type(5){left:61%;top:9%;rotate:-25deg}.pf>i:nth-of-type(6){left:73%;top:75%;rotate:60deg}.pf>i:nth-of-type(7){left:83%;top:11%;rotate:-70deg}.pf>i:nth-of-type(8){left:93%;top:45%;rotate:20deg}.pf>i:nth-of-type(9){left:4%;top:56%;rotate:-15deg}.pf>i:nth-of-type(10){left:12%;top:90%;rotate:80deg}.pf>i:nth-of-type(11){left:88%;top:88%;rotate:-40deg}.pf>i:nth-of-type(12){left:67%;top:58%;rotate:45deg}.pf>i:nth-of-type(13){left:96%;top:68%;rotate:-60deg}.pf>i:nth-of-type(14){left:24%;top:44%;rotate:25deg}
+.pf .pfAtas{position:relative;display:flex;justify-content:center;align-items:center;gap:1.5em;width:100%}
+.pf .pfKartu{width:17em;padding:1.2em 0 .9em;display:flex;flex-direction:column;align-items:center;gap:.6em;border-radius:1em;background:#0d2038cc;border:2px solid #ffffff3d;box-shadow:0 .6em 1.4em #0008}
+.pf .pfKartu svg{width:10em;height:11.2em;filter:drop-shadow(0 .4em .5em #000a)}
+.pf .pfKartu b{font-size:1.7em;width:90%;padding-top:.3em;border-top:1px solid #ffffff40;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pf .pfTengah{display:flex;flex-direction:column;align-items:center;width:13em}
+.pf .pfTengah svg{width:10em;height:10em;filter:drop-shadow(0 0 1em #ffd24a99)}
+.pf .pfTengah em{font-size:4.6em;line-height:1;font-weight:900;color:#ffd24a;text-shadow:0 .06em 0 #8a5200,0 0 .4em #ffb30088}
+#utama #ligaBagan .pf .pfTengah span{margin-top:.4em;padding:.25em 1em;font-size:1.2em;font-weight:900;white-space:nowrap;color:#3a2600;background:linear-gradient(#ffe38a,#d99a1b);clip-path:polygon(0 0,100% 0,92% 100%,8% 100%)}
+#utama #ligaBagan .pf button.pfGas{position:relative;margin:0;min-width:22em;padding:.4em 2em;border:.2em solid #fff1b0;border-radius:.6em;font:italic 900 2em/1.15 system-ui,sans-serif;color:#3a2600;background:linear-gradient(#ffe98f,#f0a910);box-shadow:0 0 1.2em #ffc93c99,0 .25em 0 #8a5200;cursor:pointer}
+#utama #ligaBagan .pf button.pfGas:active{transform:translateY(.15em)}
+.pf button.pfGas small{display:block;font-style:normal;font-weight:700;font-size:.55em}
+.pf .pfKick{position:relative;margin-top:-1em;font-weight:900;color:#ffe38a;letter-spacing:.08em}
+/* samakan dengan tema menu */
+#utama #ligaBagan .pf{background:none;justify-content:center;gap:1.6em}
+#utama #ligaBagan .pf>i,#utama #ligaBagan .pf .pfKick{display:none}
+#utama #ligaBagan .pf .pfAtas{gap:1em;align-items:stretch}
+#utama #ligaBagan .pf .pfKartu{width:19em;border:0;border-bottom:.3em solid #ffd21f;border-radius:.8em;background:linear-gradient(160deg,#1d4fb8,#08163a);box-shadow:none;align-items:flex-start;padding:1em}
+#utama #ligaBagan .pf .pfKartu svg{align-self:center;width:8em;height:9em}
+#utama #ligaBagan .pf .pfKartu b{width:100%;border:0;padding:0;text-align:left;text-transform:uppercase;font-style:normal}
+#utama #ligaBagan .pf .pfTengah{width:9em;justify-content:center}
+#utama #ligaBagan .pf .pfTengah svg{width:6em;height:6em;filter:none}
+#utama #ligaBagan .pf .pfTengah em{font-size:3.4em;color:#ffd21f;text-shadow:none}
+#utama #ligaBagan .pf .pfTengah span{clip-path:none;background:none;color:#fff;padding:0;letter-spacing:.08em}
+#utama #ligaBagan .pf button.pfGas{min-width:19em;padding:.5em 2em;border:0;border-radius:.4em;background:#ffd21f;color:#08163a;box-shadow:none;font:inherit;font-weight:900;font-size:1.7em;line-height:1.2}
+</style>`);
 function pohon(c){const N=c.tim.length+c.hasil.length,R=Math.round(Math.log2(N));
  const main=c.hasil.map(r=>r.match(/^(.+?) (\d+) - (\d+) (.+?)(?: \(adu penalti: (.+)\))?$/));
  const baris=(n,skor,menang)=>`<div class="${menang?'menang':''}${n===c.kita?' kita':''}"><span>${pendek(n)}</span><span>${skor}</span></div>`;
@@ -3582,6 +3627,24 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #ligaGrup .atas{background:#ffffff26}
 #ligaGrup .kita{background:#ffd21f;color:#08163a}
 #ligaGrup .tengah{grid-column:1/-1;display:flex;justify-content:center}
+/* sisakan tempat untuk tombol bawah */
+#utama #ligaBagan.penuhLayar:has([data-a=roomCup],[data-a=cupBaru]){padding-bottom:calc(clamp(14px,4.5vmin,24px)*3.4 + env(safe-area-inset-bottom,0px))}
+/* bagan 32 tim: diperkecil dan bisa digeser ke atas-bawah */
+#utama #ligaBagan #ligaPohon:has(.laga:nth-child(9)){overflow-y:auto;touch-action:pan-y;font-size:.85em}
+#utama #ligaBagan #ligaPohon:has(.laga:nth-child(9)) .laga{flex:none;line-height:1}
+#utama #ligaBagan #ligaPohon:has(.laga:nth-child(9)) .laga div{line-height:1.2}
+/* tombol Kembali & Main berdua: besar, di bawah */
+#utama #ligaBagan:has([data-a=roomCup],[data-a=cupBaru]){padding-bottom:calc(clamp(14px,4.5vmin,24px)*3.4 + env(safe-area-inset-bottom,0px))}
+#utama #ligaBagan:has([data-a=roomCup],[data-a=cupBaru]) .atasLiga button{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0;padding:.6em 1.4em;border-radius:.4em;font-size:clamp(14px,4.5vmin,24px);font-weight:900;z-index:4}
+#utama #ligaBagan .atasLiga [data-a=tarkam]:first-child{left:12px}
+#utama #ligaBagan .atasLiga [data-a=roomCup],#utama #ligaBagan .atasLiga [data-a=cupBaru]{right:12px}
+#utama #ligaBagan #ligaPohon{justify-content:center}
+#utama #ligaBagan #ligaPohon .kolom{flex:0 1 13em}
+#utama #ligaBagan #ligaPohon .kolom:only-child{flex-basis:18em;justify-content:center;gap:.6em;font-size:1.5em}
+#utama #ligaBagan #ligaPohon .kolom:only-child>b{display:none}
+#utama #ligaBagan #ligaPohon .kolom:only-child .laga{border:2px solid #ffd21f;border-radius:.6em;background:#ffffff12}
+#utama #ligaBagan #ligaPohon .kolom:only-child .laga div{padding:.5em 1em;justify-content:center}
+#utama #ligaBagan:has(#ligaPohon .kolom:only-child) .gas{position:static;transform:none;align-self:center;min-width:12em;margin:0 0 8vh}
 </style>`);
 function gambar(){const d=document.getElementById('ligaIsi');
  if(!d||!document.getElementById('ligaNama')||document.getElementById('ligaBagan'))return;
@@ -3593,15 +3656,27 @@ function gambar(){const d=document.getElementById('ligaIsi');
   const tabBtn=(id,label)=>`<button data-l="tab" data-k="${id}"${tab===id?' class="aktif"':''}>${label}</button>`;
   k.className='penuhLayar';
   k.innerHTML='<div class="atasLiga"><button data-a="tarkam">‹ Kembali</button>'+tabBtn('jadwal',grup?'Grup':'Bagan')+tabBtn('tabel','Peringkat')
-  +`<b>${liga.juara===liga.kita?'KAMU JUARA!':liga.gugur?'KAMU TERSINGKIR':grup?'PEKAN '+(liga.pekan+1)+' / 6':t.length===2?'FINAL':'BABAK '+t.length+' BESAR'}</b>`
+  +`<b>${liga.juara===liga.kita?'KAMU JUARA!':liga.gugur?'KAMU TERSINGKIR':grup?'PEKAN '+(liga.pekan+1)+' / 6':t.length===2?'FINAL':t.length===4?'SEMI FINAL':t.length===8?'PEREMPAT FINAL':'BABAK '+t.length+' BESAR'}</b>`
   +(selesai?'<button data-l="baru">Musim baru</button>':'')+'<button data-f="keluar">Keluar akun</button></div>'
-  +(tab==='tabel'?tabel():grup?tabelGrup(liga,tombol):pohon(liga)+tombol)}
+  +(tab==='tabel'?tabel():grup?tabelGrup(liga,tombol):!selesai&&liga.tim.length<=8?posterBabak('data-l="main"',liga.tim,liga.kita):pohon(liga)+tombol)}
  d.append(k)}
+// ===== poster perempat & semi final =====
+const posterBabak=(attr,tim,kita)=>{const i=tim.indexOf(kita),n=tim.length;
+ let h=posterFinal(attr,kita,tim[i^1]);
+ if(n>2){const lain=tim.map((t,j)=>j%2||j===(i&~1)?'':`<span>${pendek(t)} vs ${pendek(tim[j+1])}</span>`).join('');
+  h=h.replace('GRAND FINAL',n===4?'SEMI FINAL':'PEREMPAT FINAL').replace(/<\/div>$/,`<div class="pfLain">${lain}</div></div>`)}
+ return h};
+document.head.insertAdjacentHTML('beforeend',`<style>
+#utama #ligaBagan:has(.pf) .atasLiga{flex:none;margin:0;padding:0;min-height:clamp(28px,9vmin,52px);align-items:center}
+#utama #ligaBagan:has(.pf) .atasLiga b{font-size:clamp(14px,5vmin,28px);line-height:1.3}
+#utama #ligaBagan .pf .pfLain{display:flex;flex-wrap:wrap;justify-content:center;gap:.6em;font-size:1.2em}
+#utama #ligaBagan .pf .pfLain span{padding:.3em .8em;border-radius:.4em;background:#ffffff1f;color:#fff}
+</style>`);
 function bagan(){const s=cup.juara||cup.gugur;
  utama.innerHTML='<div id="ligaBagan" class="penuhLayar"><div class="atasLiga"><button data-a="tarkam">‹ Kembali</button>'
- +`<b>${cup.juara?'JUARA: '+cup.juara:cup.gugur?'KAMU TERSINGKIR':cup.tim.length===2?'FINAL':'BABAK '+cup.tim.length+' BESAR'}</b>`
+ +`<b>${cup.juara?'JUARA: '+cup.juara:cup.gugur?'KAMU TERSINGKIR':cup.tim.length===2?'FINAL':cup.tim.length===4?'SEMI FINAL':cup.tim.length===8?'PEREMPAT FINAL':'BABAK '+cup.tim.length+' BESAR'}</b>`
  +(s?'<button data-a="cupBaru">Turnamen baru</button>':'<button data-a="roomCup">Main berdua (room)</button>')+'</div>'
- +pohon(cup)+(s?'':gas('data-a="tandingCup"',cup.kita,lawanCup()))+'</div>'}
+ +(!s&&cup.tim.length<=8?posterBabak('data-a="tandingCup"',cup.tim,cup.kita):pohon(cup)+(s?'':gas('data-a="tandingCup"',cup.kita,lawanCup())))+'</div>'}
 const ulang=()=>{const k=document.getElementById('ligaBagan');if(k)k.remove();gambar()};
 new MutationObserver(gambar).observe(utama,{childList:true,subtree:true});
 utama.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const a=b.dataset.l;
