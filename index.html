@@ -370,8 +370,8 @@ else if(n==='sundul'){nada(420,200,.09,.4);desis(1500,.03,.25)}
 else if(n==='salto')whoosh(0,.45,.5)}
 function beep(f,d=.1){if(!ac||!suara)return;const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.value=.08;o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 function say(p,t){if(t==='SUNDUL!')efek('sundul');if(t==='TEPIS!')efek('tangkap');sayP=p;sayT=1;$('say').textContent=t;bunyiSuara(t)}
-var SUARA={'Rebut!':'rebut','Ambil!':'ambil','AMBIL!':'ambil','Bolaku!':'bolaku','DAPAT!':'dapat','Awas ada lawan!':'awas_lawan','Gocek terus!':'gocek_terus','Jaga bolanya!':'jaga_bola','Tembak!':'tembak','Sini bolanya!':'sini_bola','Oper sini!':'oper_sini','Kosong!':'kosong','Jaga dia!':'jaga_dia','Tutup!':'tutup','Jangan lolos!':'jangan_lolos','BOLA ATAS!':'bola_atas','LAMBUNG!':'lambung','UMPAN JAUH!':'umpan_jauh','LEWAT ATAS!':'lewat_atas','SUNDUL!':'sundul','GOCEK MESSI!':'gocek_messi','ANGKAT BOLA!':'angkat_bola','LHO?!':'lho','EITS!':'eits','TEPIS!':'tepis','TANGKAP!':'tangkap','TERIMA NIH!':'terima_nih','Haha, bisa kutangkap bolanya!':'haha_kutangkap','ADUH!':'aduh','AW!':'aw','Tak ambil dulu!':'ambil_dulu','PULANG! PULANG!':'emak_pulang','Pulang! Pulang!':'emak_pulang','Pulang! Sudah sore!':'emak_sore','ADUH DUH, MAK!':'dijewer','AKU GANTIIN!':'gantiin','Woi, ngajari main keras kau ya!':'woi_kasar','Maaf bang, nggak sengaja':'maaf_bang','Ayok kita duel yok!':'ayok_duel','Nantang kau ya!':'nantang','SINI KAU!':'sini_kau','AMPUN!':'ampun','Sabar, sabar!':'sabar','SUDAH! SABAR!':'sudah_sabar','Dadah!':'dadah','Besok main lagi!':'besok_lagi','Aku pulang ya!':'aku_pulang','Sudah magrib!':'sudah_magrib','Jangan lupa besok!':'jangan_lupa','Woy, yang kalah buka baju!':'buka_baju','Yah.. lepas baju deh kita':'lepas_baju','Yah.. tanggal baju kita':'tanggal_baju','Nih, buat penonton!':'buat_penonton','Kesel aku!':'kesel_aku','Santai, nanti kita balas!':'kita_balas','Kita balik unggul!':'balik_unggul','BUILD UP!':'build_up','AWAS KAMBING!':'awas_kambing','SALTO!':'salto','SALTO!!':'salto','LANJUT MAIN!':'lanjut_main','Siuuuu!':'siuuu','TIKI TAKA!':'tiki_taka','COUNTER ATTACK!':'counter_attack','SINI, BANG!':'sini_bang','SAWER!':'sawer','JUARA!!!':'juara','SALAM SPORTIVITAS':'sportivitas','ANGKAT PIALANYA!':'angkat_piala','ARAK KELILING KAMPUNG!':'arak_keliling','BOLA OUT!':'bola_out','EMOSI!':'emosi','DORONG-DORONGAN!':'dorong','TAWURAN!':'tawuran','GOCEK CR7!':'gocek_cr7','MBEEK! GAK MAU!':'mbek_gak_mau','PELANGGARAN! FREE KICK':'pelanggaran','Horeee kita juara!':'kita_juara','Vamos!':'vamos','Champions!':'champions','Seger!':'seger','HADIAH: PIALA, KAMBING + AMPLOP':'hadiah'},TERAKHIR={};
-function bunyiSuara(t){const f=SUARA[t];if(!f||!suara)return false;const k=Date.now();if(k-(TERAKHIR[f]||0)>1500){TERAKHIR[f]=k;new Audio('suara/'+f+'.mp3').play().catch(()=>{})}return true}
+var SUARA={'Rebut!':'rebut','Ambil!':'ambil','AMBIL!':'ambil','Bolaku!':'bolaku','DAPAT!':'dapat','Awas ada lawan!':'awas_lawan','Gocek terus!':'gocek_terus','Jaga bolanya!':'jaga_bola','Tembak!':'tembak','Sini bolanya!':'sini_bola','Oper sini!':'oper_sini','Kosong!':'kosong','Jaga dia!':'jaga_dia','Tutup!':'tutup','Jangan lolos!':'jangan_lolos','BOLA ATAS!':'bola_atas','LAMBUNG!':'lambung','UMPAN JAUH!':'umpan_jauh','LEWAT ATAS!':'lewat_atas','SUNDUL!':'sundul','GOCEK MESSI!':'gocek_messi','ANGKAT BOLA!':'angkat_bola','LHO?!':'lho','EITS!':'eits','TEPIS!':'tepis','TANGKAP!':'tangkap','TERIMA NIH!':'terima_nih','Haha, bisa kutangkap bolanya!':'haha_kutangkap','ADUH!':'aduh','AW!':'aw','Tak ambil dulu!':'ambil_dulu','PULANG! PULANG!':'emak_pulang','Pulang! Pulang!':'emak_pulang','Pulang! Sudah sore!':'emak_sore','ADUH DUH, MAK!':'dijewer','AKU GANTIIN!':'gantiin','Woi, ngajari main keras kau ya!':'woi_kasar','Maaf bang, nggak sengaja':'maaf_bang','Ayok kita duel yok!':'ayok_duel','Nantang kau ya!':'nantang','SINI KAU!':'sini_kau','AMPUN!':'ampun','Sabar, sabar!':'sabar','SUDAH! SABAR!':'sudah_sabar','Dadah!':'dadah','Besok main lagi!':'besok_lagi','Aku pulang ya!':'aku_pulang','Sudah magrib!':'sudah_magrib','Jangan lupa besok!':'jangan_lupa','Woy, yang kalah buka baju!':'buka_baju','Yah.. lepas baju deh kita':'lepas_baju','Yah.. tanggal baju kita':'tanggal_baju','Nih, buat penonton!':'buat_penonton','Kesel aku!':'kesel_aku','Santai, nanti kita balas!':'kita_balas','Kita balik unggul!':'balik_unggul','BUILD UP!':'build_up','AWAS KAMBING!':'awas_kambing','SALTO!':'salto','SALTO!!':'salto','LANJUT MAIN!':'lanjut_main','Siuuuu!':'siuuu','TENDANGAN SUDUT!':'tendangan_sudut','TENDANGAN GAWANG':'tendangan_gawang','TIKI TAKA!':'tiki_taka','COUNTER ATTACK!':'counter_attack','SINI, BANG!':'sini_bang','SAWER!':'sawer','JUARA!!!':'juara','SALAM SPORTIVITAS':'sportivitas','ANGKAT PIALANYA!':'angkat_piala','ARAK KELILING KAMPUNG!':'arak_keliling','BOLA OUT!':'bola_out','EMOSI!':'emosi','DORONG-DORONGAN!':'dorong','TAWURAN!':'tawuran','GOCEK CR7!':'gocek_cr7','MBEEK! GAK MAU!':'mbek_gak_mau','PELANGGARAN! FREE KICK':'pelanggaran','Horeee kita juara!':'kita_juara','Vamos!':'vamos','Champions!':'champions','Seger!':'seger','HADIAH: PIALA, KAMBING + AMPLOP':'hadiah'},TERAKHIR={};
+function bunyiSuara(t){const f=SUARA[t];if(!f||!suara)return false;const k=Date.now();if(k-(TERAKHIR[f]||0)>1500){TERAKHIR[f]=k;new Audio('suara/'+f+'.mp3').play().catch(()=>{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.pitch=1.5;u.rate=1.2;speechSynthesis.cancel();speechSynthesis.speak(u)}})}return true}
 function toast(t,s=1.5){bunyiSuara(t);$('toast').textContent=t;setTimeout(()=>$('toast').textContent='',s*1000)}
 let tunggu=false;
 let wajib=null;
@@ -450,7 +450,7 @@ else if(wajib&&p===wajib.p)tahanOper(p,dt);
 else if(p.slide>0){p.slide-=dt;p.x+=p.dx*11*dt;p.z+=p.dz*11*dt;puff(p.x,p.z);
  const o=B.own;if(o&&o.team!==p.team&&!o.keeper&&dist(p,o)<1.3){o.down=.8;o.cd=1;B.own=null;B.vx=p.dx*7;B.vz=p.dz*7;say(o,'ADUH!');beep(200)}
  else if(!o&&B.y<1&&dist(p,B)<1){B.vx=p.dx*9;B.vz=p.dz*9}}
-else if(p===B.untuk&&!B.own)jemput(p,dt);
+else if(p===B.untuk&&!B.own&&!(p===me&&(jx||jz)))jemput(p,dt);
 else if(p===me)gerakMe(p,dt);
 else if(online===1&&p===p2){
  if(p.skill){const a=jx,b=jz,u=$('pass').textContent,v=$('tackle').textContent;jx=net.x;jz=net.z;gerakMe(p,dt);jx=a;jz=b;$('pass').textContent=u;$('tackle').textContent=v}
@@ -504,7 +504,7 @@ const sw=v>1?Math.sin(c.ph)*.8:0;c.legs[0].rotation.x=sw;c.legs[1].rotation.x=-s
 c.o.position.set(c.x,0,c.z);c.o.rotation.set(0,Math.atan2(c.dx,c.dz),0,'YXZ')}
 function jalan(c,x,z,sp,dt){const ox=c.x,oz=c.z,dx=x-c.x,dz=z-c.z,d=Math.hypot(dx,dz);
 if(d>.3){c.dx=dx/d;c.dz=dz/d;const k=Math.min(d,sp*dt);c.x+=c.dx*k;c.z+=c.dz*k}gerak(c,ox,oz,dt);return d<=.3}
-function teriak(t){if(!suara||bunyiSuara(t)||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.pitch=1.5;u.rate=1.1;speechSynthesis.speak(u)}
+function teriak(t){if(!suara||bunyiSuara(t)||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.pitch=1.5;u.rate=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function mbek(){if(!ac||!suara)return;const o=ac.createOscillator(),v=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain(),t=ac.currentTime;
 o.type='sawtooth';o.frequency.value=380+R()*120;l.frequency.value=14;lg.gain.value=30;l.connect(lg);lg.connect(o.frequency);
 v.gain.setValueAtTime(.05,t);v.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(v);v.connect(ac.destination);o.start(t);l.start(t);o.stop(t+.45);l.stop(t+.45)}
@@ -845,8 +845,9 @@ run=false;sc=[0,0];clock=0;pause=0;resetCuplikan();resetPulang();resetAdegan();k
 akhir.onclick=e=>{const a=e.target.dataset.a;if(!a)return;keMenu();if(a==='bagan')layar('bagan')};
 $('mKeluar').onclick=keMenu;
 let last=0,cx=0;const v3=new T.Vector3();
-function frame(t){const dt=Math.min(.033,(t-last)/1000||0)*(efekSkill>0&&online!==2?.45:1);last=t;
-cuplikanTick(dt);if(run&&!jeda){if(pulang>=0)sesiPulang(dt);else if(window.bukaBaju)window.bukaBaju(dt);else if(pause>0){pause-=dt;if(pause<=0)kickoff(kickoff.next)}else if(tunggu&&online!==2){$('toast').textContent='TEKAN TOMBOL UNTUK MULAI';P.forEach(p=>{p.o.position.set(p.x,0,p.z);p.o.rotation.set(0,Math.atan2(p.dx,p.dz),0)})}else if(online===2||!adegan(dt))update(dt)}
+function laporError(e){console.error(e);let d=document.getElementById('galat');if(!d){d=document.createElement('div');d.id='galat';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;padding:8px;background:#b00020;color:#fff;font:12px monospace;white-space:pre-wrap;pointer-events:none';document.body.append(d)}d.textContent='ERROR: '+e.message+'\n'+String(e.stack||'').slice(0,300)}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.033,(t-last)/1000||0)*(efekSkill>0&&online!==2?.45:1);last=t;
+try{cuplikanTick(dt);if(run&&!jeda){if(pulang>=0)sesiPulang(dt);else if(window.bukaBaju)window.bukaBaju(dt);else if(pause>0){pause-=dt;if(pause<=0)kickoff(kickoff.next)}else if(tunggu&&online!==2){$('toast').textContent='TEKAN TOMBOL UNTUK MULAI';P.forEach(p=>{p.o.position.set(p.x,0,p.z);p.o.rotation.set(0,Math.atan2(p.dx,p.dz),0)})}else if(online===2||!adegan(dt))update(dt)}}catch(e){laporError(e)}
 bm.position.set(B.x,B.y,B.z);bm.rotation.z-=B.vx*dt*3;bm.rotation.x+=B.vz*dt*3;
 ring.position.set(me.x,.04,me.z);
 for(const d of dust){if(d.t>0){d.t-=dt*1.3;d.m.position.x+=d.vx*dt;d.m.position.z+=d.vz*dt;d.m.position.y+=dt*.8;d.m.scale.setScalar(d.s*(2.6-d.t*1.6))}d.m.material.opacity=Math.max(0,d.t)*.6;d.m.visible=d.t>0}
@@ -855,7 +856,7 @@ hidupkanKampung(dt,t);
 kamera(dt);
 $('pow').style.display=charge>=0?'block':'none';$('pow').firstChild.style.width=charge*100+'%';
 sayT-=dt;$('say').hidden=!(sayT>0&&run);if(sayT>0){atasKepala(sayP);$('say').style.left=Math.max($('say').offsetWidth/2+4,Math.min(document.body.clientWidth-$('say').offsetWidth/2-4,(v3.x+1)/2*document.body.clientWidth))+'px';$('say').style.top=Math.max($('say').offsetHeight+4,(1-v3.y)/2*document.body.clientHeight)+'px'}
-cuacaTick(dt);tampilObrol(dt);ren.render(scene,cam);if(opT0>=0)bumper();requestAnimationFrame(frame)}
+cuacaTick(dt);tampilObrol(dt);ren.render(scene,cam);if(opT0>=0)bumper()}
 
 // opening bumper
 const opS=new T.Scene(),opC=new T.PerspectiveCamera(45,1,.1,200);opC.position.z=10;
@@ -2646,7 +2647,7 @@ function stiker(teks,kelas,tim){           // tim kosong = dilihat dua pemain
  if(tim!==1)tempelStiker(teks,kelas);
  cap={n:(cap?cap.n:0)+1,teks,kelas,tim}}
 function matikanEfek(){[...aura,auraBola].forEach(m=>m.visible=false)}
-function efek(daftar,bola){
+function efekAura(daftar,bola){
  matikanEfek();if(!daftar)return;
  const denyut=Math.sin(performance.now()/90)*.1;
  daftar.forEach(([x,z],i)=>{aura[i].visible=true;aura[i].position.set(x,1.05,z);aura[i].rotation.y+=.1;aura[i].scale.setScalar(1+denyut)});
@@ -2725,7 +2726,7 @@ function jalankan(dt){
  }
  B.vx=B.vy=B.vz=0;
  lawanGanggu(dt);
- efek(S.orang.map(p=>[p.x,p.z]),[B.x,B.y,B.z]);
+ efekAura(S.orang.map(p=>[p.x,p.z]),[B.x,B.y,B.z]);
 }
 
 function lawanGanggu(dt){
@@ -2928,7 +2929,7 @@ terima=function(d){
  }
  if(online===2&&d.sk){                     // HP teman menampilkan efek
   const k=d.sk;
-  bahanAura.color.set(k.warna);efek(k.aura,k.bola);bakar=k.bakar;
+  bahanAura.color.set(k.warna);efekAura(k.aura,k.bola);bakar=k.bakar;
   if(k.cap&&k.cap.n!==capLihat){capLihat=k.cap.n;if(k.cap.tim!==0)tempelStiker(k.cap.teks,k.cap.kelas)}
   tulisTombol(k.nyala,k.teks);return}
  terimaAsli(d)};
@@ -4510,3 +4511,51 @@ terima=function(d){
 };
 }
 </script>
+<script>
+(()=>{
+let mp3Terakhir=0;
+// bunyi buatan kode diam hanya saat ada MP3 yang baru diputar
+const sambung=AudioNode.prototype.connect;
+AudioNode.prototype.connect=function(tujuan,...a){
+ if(tujuan instanceof AudioDestinationNode&&Date.now()-mp3Terakhir<300)return tujuan;
+ return sambung.call(this,tujuan,...a)};
+
+Object.assign(SUARA,{'OPER DULU!':'oper_dulu','TENDANG TERBANG!':'tendang_terbang','PELANGGARAN! PENALTI!':'penalti',
+ GOL:'gol',COMEBACK:'comeback',ADUH_PENONTON:'penonton_aduh',AYO_PENONTON:'penonton_ayo',
+ TEMBAK_PENONTON:'penonton_tembak',AYO_MULAI:'ayo_mulai',AZAN:'azan'});
+
+const muat={},rusak={};
+function ambil(f){
+ if(!muat[f]){const a=new Audio('suara/'+f+(f==='azan'?'.MP3':'.mp3'));a.preload='auto';a.onerror=()=>rusak[f]=true;muat[f]=a}
+ return muat[f]}
+Object.values(SUARA).forEach(ambil);
+
+window.bunyiSuara=t=>{const f=SUARA[t];if(!f||!suara||rusak[f])return false;
+ const k=Date.now();
+ if(k-(TERAKHIR[f]||0)>1500){TERAKHIR[f]=k;mp3Terakhir=k;const a=ambil(f);a.currentTime=0;a.play().catch(()=>{})}
+ return true};
+
+const sayAsli=say;
+window.say=(p,t)=>{bunyiSuara(t);sayAsli(p,t)};
+
+const golAsli=efekGol;
+window.efekGol=function(t){
+ bunyiSuara('GOL');golAsli(t);
+ if(sc[0]===sc[1])setTimeout(()=>bunyiSuara('COMEBACK'),1800);
+ else if(t===1)setTimeout(()=>bunyiSuara('ADUH_PENONTON'),1200)};
+
+let dulu=false,magrib=false,ayo=0,tembak=0;
+setInterval(()=>{
+ if(dulu&&!tunggu&&run)bunyiSuara('AYO_MULAI');
+ dulu=tunggu;
+ if(pulang>=0&&!magrib)bunyiSuara('AZAN');
+ magrib=pulang>=0;
+ if(!run||jeda||tunggu||pause>0||pulang>=0)return;
+ const k=Date.now();
+ if(B.own&&B.own.team===0&&B.own.x>L-7&&k-tembak>10000){tembak=k;bunyiSuara('TEMBAK_PENONTON')}
+ if(!ayo)ayo=k;else if(k-ayo>25000){ayo=k;bunyiSuara('AYO_PENONTON')}
+},100);
+})();
+</script>
+</body>
+</html>
