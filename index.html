@@ -391,7 +391,7 @@ function kickoff(team){tunggu=true;P.forEach(p=>{p.x=p.hx;p.z=p.hz;p.salto=p.sli
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function kick(p,dx,dz,speed,up){const n=Math.hypot(dx,dz)||1;B.own=null;B.untuk=null;B.dariSkill=performance.now()-(p.mulaiGocek||0)<5000;B.vx=dx/n*speed;B.vz=dz/n*speed;B.vy=up;p.cd=.4;p.dx=dx/n;p.dz=dz/n;efek(speed>=15?'tembak':'oper');puff(B.x,B.z)}
 function pass(p,ax,az){let best,bs=-1e9;for(const q of P)if(q!==p&&q.team===p.team&&!q.keeper){const d=dist(p,q),dot=((q.x-p.x)*ax+(q.z-p.z)*az)/(d||1);let open=9;for(const e of P)if(e.team!==p.team)open=Math.min(open,dist(e,q));const s=dot*10+open-d*.25;if(s>bs){bs=s;best=q}}
-kick(p,best.x-p.x,best.z-p.z,Math.min(20,7+dist(p,best)*.85),1);B.untuk=best;B.sampai=clock+2.2;if(!p.team)me=best}
+kick(p,best.x-p.x,best.z-p.z,Math.min(20,7+dist(p,best)*.85),1);B.untuk=best;B.sampai=clock+2.2;if(!p.team){me=best;bunyiSuara('OPER')}}
 function shoot(p,pow){const gx=p.team?-L:L,aim=p.team?(R()-.5)*6:jz*3+(R()-.5)*1.5;let dx=gx-p.x,dz=aim-p.z;if(kamArah&&p===me){const d=Math.hypot(gx-p.x,p.z);dx=p.dx*d;dz=p.dz*d}else if(!p.team&&jx<-.5){dx=p.dx;dz=p.dz}const laju=16+pow*12,n=Math.hypot(dx,dz)||1,jarak=n>2?n:12,T2=jarak/laju,lebar=Math.min(2.2,jarak*.16),arah=R()<.5?-1:1,sx=-dz/n*arah,sz=dx/n*arah,samping=4*lebar/T2;kick(p,dx,dz,laju,3.5+pow*4);B.vx+=sx*samping;B.vz+=sz*samping;B.cu={x:-sx*samping*2/T2,z:-sz*samping*2/T2};guncang=.3+pow*.6;for(let i=0;i<6;i++)puff(p.x,p.z,1.5);beep(70,.2)}
 function tackle(p){if(p.slide>0||p.down>0||p.cd>0)return;p.slide=.4;p.cd=1;beep(90,.15)}
 
@@ -572,7 +572,7 @@ const dx=best.x-p.x,dz=best.z-p.z,d=Math.hypot(dx,dz)||1;
 if(mode<2)kick(p,dx,dz,mode?Math.min(22,9+d*.9):Math.min(13,6+d*.7),mode?1.6:.5);
 else{const t=.9,s=lengkung,a=9,vx=dx/(t*.93)+dz/d*s*a*t/2,vz=dz/(t*.93)-dx/d*s*a*t/2;
  kick(p,vx,vz,Math.hypot(vx,vz),8.2);B.cu={x:-dz/d*s*a,z:dx/d*s*a};say(p,'BOLA ATAS!')}
-B.untuk=best;B.sampai=clock+2.2;me=best}
+B.untuk=best;B.sampai=clock+2.2;me=best;bunyiSuara('OPER')}
 const bisaSalto=p=>p.down<=0&&p.slide<=0&&!(p.salto>0)&&(B.own===p||(!B.own&&B.y>.7&&dist(p,B)<2.4));
 function salto(p){if(B.dariLempar)return;p.salto=.9;p.cd=1.4;p.sudah=false;p.dx=p.team?1:-1;p.dz=0;B.own=null;B.cu=null;toast('SALTO!!',1);efek('salto')}
 function prosesSalto(p,dt){p.salto-=dt;if(p.sudah)return;
@@ -4533,7 +4533,15 @@ function ambil(f){
  return muat[f]}
 Object.values(SUARA).forEach(ambil);
 
-window.bunyiSuara=t=>{const f=SUARA[t];if(!f||!suara||rusak[f])return false;
+const DIPAKAI=new Set(`ayo_mulai gol siuuu sini_bang
+salto sundul tendang_terbang haha_kutangkap tangkap
+emosi dorong tawuran woi_kasar maaf_bang ayok_duel nantang sini_kau ampun sabar sudah_sabar
+awas_kambing mbek_gak_mau
+emak_pulang emak_sore dijewer gantiin
+azan counter_attack tiki_taka gocek_cr7 gocek_messi sawer
+buka_baju tanggal_baju kita_balas comeback vamos juara champions`.split(/\s+/));
+window.bunyiSuara=t=>{const f=t==='OPER'?'ambil':SUARA[t];if(!f||!suara||rusak[f])return false;
+ if(t!=='OPER'&&!DIPAKAI.has(f))return true;
  const k=Date.now();
  if(k-(TERAKHIR[f]||0)>1500){TERAKHIR[f]=k;mp3Terakhir=k;const a=ambil(f);a.currentTime=0;a.play().catch(()=>{})}
  return true};
@@ -4558,6 +4566,75 @@ setInterval(()=>{
  if(B.own&&B.own.team===0&&B.own.x>L-7&&k-tembak>10000){tembak=k;bunyiSuara('TEMBAK_PENONTON')}
  if(!ayo)ayo=k;else if(k-ayo>25000){ayo=k;bunyiSuara('AYO_PENONTON')}
 },100);
+})();
+</script>
+<script>
+// ===== SUARA SUASANA KAMPUNG (MP3 asli, cadangan dari kode) =====
+(function(){
+const VOLUME=.6; // 0 = mati, 1 = paling keras
+let induk=null,angin=null;
+// taruh file rekaman di folder suara/ dengan nama ini
+const rek={};
+['kampung','burung','jangkrik','ayam_jago','ayam_betina'].forEach(n=>{
+ const a=new Audio('suara/'+n+'.mp3');a.preload='auto';a.volume=n==='kampung'?VOLUME*.6:VOLUME;
+ a.onerror=()=>a.rusak=true;rek[n]=a});
+rek.kampung.loop=true;
+function bunyi(n,cadangan){const a=rek[n];if(a.rusak)return cadangan();if(a.paused){a.currentTime=0;a.play().catch(()=>{})}}
+function jaga(){
+ const boleh=suara&&!document.hidden,a=rek.kampung;
+ induk.gain.setTargetAtTime(boleh?VOLUME:0,ac.currentTime,.3);
+  if(angin) if(angin)angin.gain.value=a.rusak?.5:0;
+ if(boleh){if(a.paused&&!a.rusak)a.play().catch(()=>{})}else Object.values(rek).forEach(x=>x.pause());
+}
+const acak=(a,b)=>a+Math.random()*(b-a);
+function siapkan(){
+ if(induk)return;
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
+ induk=ac.createGain();induk.gain.value=0;
+ (typeof sambung==='function'?sambung:induk.connect).call(induk,ac.destination);
+ // angin daun: desis lembut yang diulang
+ const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);
+ let x=0;for(let i=0;i<d.length;i++){x=x*.97+(Math.random()*2-1)*.03;d[i]=x}
+ const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+ s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=1500;g.gain.value=0;angin=g;
+ s.connect(f);f.connect(g);g.connect(induk);s.start();
+  ulang(burung,1200,3500);ulang(()=>bunyi('jangkrik',jangkrik),5000,12000);setTimeout(burung,400);
+ ulang(()=>bunyi('ayam_jago',ayamJago),12000,25000);ulang(()=>bunyi('ayam_betina',ayamBetina),9000,18000);
+ setInterval(jaga,300);jaga();
+}
+function ulang(fn,min,maks){setTimeout(()=>{if(suara&&!document.hidden&&ac.state==='running')fn();ulang(fn,min,maks)},acak(min,maks))}
+// satu nada: frekuensi awal, akhir, mulai, lama, keras, jenis gelombang
+function nada(f1,f2,t,d,v,jenis,saring){
+ const o=ac.createOscillator(),g=ac.createGain();o.type=jenis||'sine';
+ o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.04,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ if(saring){const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=saring;f.Q.value=2;o.connect(f);f.connect(g)}else o.connect(g);
+ g.connect(induk);o.start(t);o.stop(t+d+.02);
+}
+let lalu=-1;
+function burung(){
+ const t=ac.currentTime,v=.22,n=(i,f1,f2,j,d)=>nada(f1,f2,t+i*j,d,v);
+ const jenis=[
+  ()=>{for(let i=0;i<4;i++)n(i,3200,4300,.13,.08)}, // pipit
+  ()=>{n(0,2100,3000,0,.25);n(1,3000,1900,.32,.35)}, // siulan panjang
+  ()=>{for(let i=0;i<12;i++)n(i,4200,3600,.06,.04)}, // getar cepat
+  ()=>{for(let i=0;i<3;i++){n(i,780,740,.55,.12);n(i,620,590,.55,.18)}}, // perkutut / tekukur
+  ()=>{for(let i=0;i<5;i++)n(i,i%2?2500:3500,i%2?3100:2700,.17,.12)}, // kutilang
+  ()=>{n(0,1200,1900,0,.3);n(1,1900,1150,.4,.4)} // burung besar
+ ];
+ let p;do{p=Math.floor(Math.random()*jenis.length)}while(p===lalu);lalu=p;jenis[p]();
+}
+function jangkrik(){const t=ac.currentTime;for(let i=0;i<10;i++)nada(4400,4350,t+i*.055,.03,.1)}
+function ayamJago(){const t=ac.currentTime; // ku-ku-ru-yuuk
+ [[500,650,0,.16],[650,720,.22,.14],[700,850,.42,.2],[900,520,.68,.75]].forEach(a=>nada(a[0],a[1],t+a[2],a[3],.09,'sawtooth',1400))}
+function ayamBetina(){const t=ac.currentTime;for(let i=0;i<4;i++)nada(520,380,t+i*.19,.08,.08,'square',900);nada(600,420,t+.82,.22,.09,'square',1000)}
+let sudah=false;
+function nyalakan(){
+ siapkan();if(!ac)return;
+ ac.resume().then(()=>{if(!sudah&&ac.state==='running'){sudah=true;if(suara)burung()}}).catch(()=>{});
+}
+['pointerup','touchend','click','keydown'].forEach(e=>addEventListener(e,nyalakan,true));
+setTimeout(nyalakan,300); // langsung bunyi kalau HP/aplikasinya mengizinkan
 })();
 </script>
 </body>
