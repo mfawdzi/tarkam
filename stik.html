@@ -43,7 +43,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().then(()=>screen.orientation.lock('landscape')).catch(()=>{})});
 $('unduh').onclick=e=>{e.stopPropagation();fetch(location.pathname).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='stik.html';a.click()}).catch(()=>alert('Gagal download. Buka lewat link GitHub Pages di Chrome.'))};
 $('scan').onclick=async e=>{e.stopPropagation();
- if(!navigator.mediaDevices?.getUserMedia)return alert('Kamera tidak tersedia. Buka stik lewat link https di Chrome.');
+ if(!navigator.mediaDevices?.getUserMedia)return alert('Kamera tidak tersedia. Buka stik lewat link https di browser HP.');
  let aliran;
  try{aliran=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}
  catch(err){return alert('Kamera tidak bisa dibuka ('+err.name+'). Izinkan kamera di pengaturan situs.')}
@@ -65,4 +65,5 @@ $('scan').onclick=async e=>{e.stopPropagation();
     if(/^[A-Z0-9]{8}$/.test(k)){selesai();localStorage.setItem('kode',k);location.search='?k='+k;return}}}
   requestAnimationFrame(baca)})()};
 sambung();
+if(!new URLSearchParams(location.search).get('k'))$('scan').click();
 </script></body></html>
