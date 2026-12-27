@@ -361,7 +361,7 @@ let run=false,sc=[0,0],clock=0,pause=0,me=P[4],charge=-1,sprint=false,jx=0,jz=0,
 function efek(n){if(!ac||!suara)return;const t=ac.currentTime;
 const nada=(a,b,d,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)};
 const desis=(f,d,v)=>{const buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*d),ac.sampleRate),a=buf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;l.type='lowpass';l.frequency.value=f;g.gain.value=v;s.connect(l);l.connect(g);g.connect(ac.destination);s.start(t)};
-if(n==='langkah')desis(600,.06,.18);
+if(n==='langkah')desis(900,.09,.8);
 else if(n==='oper'){nada(190,80,.1,.25);desis(900,.05,.2)}
 else if(n==='tembak'){nada(150,45,.22,.5);desis(1800,.09,.45)}
 else if(n==='tangkap'){desis(2500,.08,.55);nada(260,120,.07,.2)}
@@ -370,7 +370,7 @@ else if(n==='sundul'){nada(420,200,.09,.4);desis(1500,.03,.25)}
 else if(n==='salto')whoosh(0,.45,.5)}
 function beep(f,d=.1){if(!ac||!suara)return;const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.value=.08;o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 function say(p,t){if(t==='SUNDUL!')efek('sundul');if(t==='TEPIS!')efek('tangkap');sayP=p;sayT=1;$('say').textContent=t;bunyiSuara(t)}
-var SUARA={'Rebut!':'rebut','Ambil!':'ambil','AMBIL!':'ambil','Bolaku!':'bolaku','DAPAT!':'dapat','Awas ada lawan!':'awas_lawan','Gocek terus!':'gocek_terus','Jaga bolanya!':'jaga_bola','Tembak!':'tembak','Sini bolanya!':'sini_bola','Oper sini!':'oper_sini','Kosong!':'kosong','Jaga dia!':'jaga_dia','Tutup!':'tutup','Jangan lolos!':'jangan_lolos','BOLA ATAS!':'bola_atas','LAMBUNG!':'lambung','UMPAN JAUH!':'umpan_jauh','LEWAT ATAS!':'lewat_atas','SUNDUL!':'sundul','GOCEK MESSI!':'gocek_messi','ANGKAT BOLA!':'angkat_bola','LHO?!':'lho','EITS!':'eits','TEPIS!':'tepis','TANGKAP!':'tangkap','TERIMA NIH!':'terima_nih','Haha, bisa kutangkap bolanya!':'haha_kutangkap','ADUH!':'aduh','AW!':'aw','Tak ambil dulu!':'ambil_dulu','PULANG! PULANG!':'emak_pulang','Pulang! Pulang!':'emak_pulang','Pulang! Sudah sore!':'emak_sore','ADUH DUH, MAK!':'dijewer','AKU GANTIIN!':'gantiin','Woi, ngajari main keras kau ya!':'woi_kasar','Maaf bang, nggak sengaja':'maaf_bang','Ayok kita duel yok!':'ayok_duel','Nantang kau ya!':'nantang','SINI KAU!':'sini_kau','AMPUN!':'ampun','Sabar, sabar!':'sabar','SUDAH! SABAR!':'sudah_sabar','Dadah!':'dadah','Besok main lagi!':'besok_lagi','Aku pulang ya!':'aku_pulang','Sudah magrib!':'sudah_magrib','Jangan lupa besok!':'jangan_lupa','Woy, yang kalah buka baju!':'buka_baju','Yah.. lepas baju deh kita':'lepas_baju','Yah.. tanggal baju kita':'tanggal_baju','Nih, buat penonton!':'buat_penonton','Kesel aku!':'kesel_aku','Santai, nanti kita balas!':'kita_balas','Kita balik unggul!':'balik_unggul','BUILD UP!':'build_up','AWAS KAMBING!':'awas_kambing','SALTO!':'salto','SALTO!!':'salto','LANJUT MAIN!':'lanjut_main','Siuuuu!':'siuuu','TENDANGAN SUDUT!':'tendangan_sudut','TENDANGAN GAWANG':'tendangan_gawang','TIKI TAKA!':'tiki_taka','COUNTER ATTACK!':'counter_attack','SINI, BANG!':'sini_bang','SAWER!':'sawer','JUARA!!!':'juara','SALAM SPORTIVITAS':'sportivitas','ANGKAT PIALANYA!':'angkat_piala','ARAK KELILING KAMPUNG!':'arak_keliling','BOLA OUT!':'bola_out','EMOSI!':'emosi','DORONG-DORONGAN!':'dorong','TAWURAN!':'tawuran','GOCEK CR7!':'gocek_cr7','MBEEK! GAK MAU!':'mbek_gak_mau','PELANGGARAN! FREE KICK':'pelanggaran','Horeee kita juara!':'kita_juara','Vamos!':'vamos','Champions!':'champions','Seger!':'seger','HADIAH: PIALA, KAMBING + AMPLOP':'hadiah'},TERAKHIR={};
+var SUARA={'Habisiin!':'habisin','Rebut!':'rebut','Ambil!':'ambil','AMBIL!':'ambil','Bolaku!':'bolaku','DAPAT!':'dapat','Awas ada lawan!':'awas_lawan','Gocek terus!':'gocek_terus','Jaga bolanya!':'jaga_bola','Tembak!':'tembak','Sini bolanya!':'sini_bola','Oper sini!':'oper_sini','Kosong!':'kosong','Jaga dia!':'jaga_dia','Tutup!':'tutup','Jangan lolos!':'jangan_lolos','BOLA ATAS!':'bola_atas','LAMBUNG!':'lambung','UMPAN JAUH!':'umpan_jauh','LEWAT ATAS!':'lewat_atas','SUNDUL!':'sundul','GOCEK MESSI!':'gocek_messi','ANGKAT BOLA!':'angkat_bola','LHO?!':'lho','EITS!':'eits','TEPIS!':'tepis','TANGKAP!':'tangkap','TERIMA NIH!':'terima_nih','Haha, bisa kutangkap bolanya!':'haha_kutangkap','ADUH!':'aduh','AW!':'aduh','Tak ambil dulu!':'ambil_dulu','PULANG! PULANG!':'emak_pulang','Pulang! Pulang!':'emak_pulang','Pulang! Sudah sore!':'emak_sore','ADUH DUH, MAK!':'dijewer','AKU GANTIIN!':'gantiin','Woi, ngajari main keras kau ya!':'woi_kasar','Maaf bang, nggak sengaja':'maaf_bang','Ayok kita duel yok!':'ayok_duel','Nantang kau ya!':'nantang','SINI KAU!':'sini_kau','AMPUN!':'ampun','Sabar, sabar!':'sabar','SUDAH! SABAR!':'sudah_sabar','Dadah!':'dadah','Besok main lagi!':'besok_lagi','Aku pulang ya!':'aku_pulang','Sudah magrib!':'sudah_magrib','Jangan lupa besok!':'jangan_lupa','Woy, yang kalah buka baju!':'buka_baju','Yah.. lepas baju deh kita':'lepas_baju','Yah.. tanggal baju kita':'tanggal_baju','Nih, buat penonton!':'buat_penonton','Kesel aku!':'kesel_aku','Santai, nanti kita balas!':'kita_balas','Kita balik unggul!':'balik_unggul','BUILD UP!':'build_up','AWAS KAMBING!':'awas_kambing','SALTO!':'salto','SALTO!!':'salto','LANJUT MAIN!':'lanjut_main','Siuuuu!':'siuuu','TENDANGAN SUDUT!':'tendangan_sudut','TENDANGAN GAWANG':'tendangan_gawang','TIKI TAKA!':'tiki_taka','COUNTER ATTACK!':'counter_attack','SINI, BANG!':'sini_bang','SAWER!':'sawer','JUARA!!!':'juara','SALAM SPORTIVITAS':'sportivitas','ANGKAT PIALANYA!':'angkat_piala','ARAK KELILING KAMPUNG!':'arak_keliling','BOLA OUT!':'bola_out','EMOSI!':'emosi','DORONG-DORONGAN!':'dorong','TAWURAN!':'tawuran','GOCEK CR7!':'gocek_cr7','MBEEK! GAK MAU!':'mbek_gak_mau','PELANGGARAN! FREE KICK':'pelanggaran','Horeee kita juara!':'kita_juara','Vamos!':'vamos','Champions!':'champions','Seger!':'seger','HADIAH: PIALA, KAMBING + AMPLOP':'hadiah'},TERAKHIR={};
 function bunyiSuara(t){const f=SUARA[t];if(!f||!suara)return false;const k=Date.now();if(k-(TERAKHIR[f]||0)>1500){TERAKHIR[f]=k;new Audio('suara/'+f+'.mp3').play().catch(()=>{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.pitch=1.5;u.rate=1.2;speechSynthesis.cancel();speechSynthesis.speak(u)}})}return true}
 function toast(t,s=1.5){bunyiSuara(t);$('toast').textContent=t;setTimeout(()=>$('toast').textContent='',s*1000)}
 let tunggu=false;
@@ -450,7 +450,7 @@ else if(wajib&&p===wajib.p)tahanOper(p,dt);
 else if(p.slide>0){p.slide-=dt;p.x+=p.dx*11*dt;p.z+=p.dz*11*dt;puff(p.x,p.z);
  const o=B.own;if(o&&o.team!==p.team&&!o.keeper&&dist(p,o)<1.3){o.down=.8;o.cd=1;B.own=null;B.vx=p.dx*7;B.vz=p.dz*7;say(o,'ADUH!');beep(200)}
  else if(!o&&B.y<1&&dist(p,B)<1){B.vx=p.dx*9;B.vz=p.dz*9}}
-else if(p===B.untuk&&!B.own&&!(p===me&&(jx||jz)))jemput(p,dt);
+else if(p===B.untuk&&!B.own)jemput(p,dt);
 else if(p===me)gerakMe(p,dt);
 else if(online===1&&p===p2){
  if(p.skill){const a=jx,b=jz,u=$('pass').textContent,v=$('tackle').textContent;jx=net.x;jz=net.z;gerakMe(p,dt);jx=a;jz=b;$('pass').textContent=u;$('tackle').textContent=v}
@@ -516,7 +516,7 @@ scene.add(o);const x=Math.max(-16,Math.min(16,cx+(i-2.5)*2.4));
 return{o,legs,x,z:-W-2-R()*2,tx:x+R()*4-2,tz:R()*14-7,s:i%2?1:-1,bandel:i%3?0:2,balik:0,bx:0,ph:R()*6,keluar:false}}
 function berhenti(){stop=true;waktu=0;charge=-1;sprint=false;if(B.own&&!B.own.keeper)B.own=null;B.vx=B.vy=B.vz=0;if(!B.own)B.y=.32;
 for(const q of P){q.salto=q.slide=q.down=q.cd=0;gerak(q,q.x,q.z,1)}}
-function lanjut(){stop=false;fokus=null;tahap++;toast('LANJUT MAIN!');beep(700,.4)}
+function lanjut(){window.stopKambing&&stopKambing();stop=false;fokus=null;tahap++;toast('LANJUT MAIN!');beep(700,.4)}
 function resetAdegan(){stop=false;tahap=0;waktu=0;fokus=null;target=ganti=null;goats.forEach(k=>scene.remove(k.o));goats=[];
 emak1.o.visible=emak2.o.visible=false;emak2.arms[1].rotation.z=0;cad.forEach(duduk)}
 resetAdegan();
@@ -577,7 +577,7 @@ const bisaSalto=p=>p.down<=0&&p.slide<=0&&!(p.salto>0)&&(B.own===p||(!B.own&&B.y
 function salto(p){if(B.dariLempar)return;p.salto=.9;p.cd=1.4;p.sudah=false;p.dx=p.team?1:-1;p.dz=0;B.own=null;B.cu=null;toast('SALTO!!',1);efek('salto')}
 function prosesSalto(p,dt){p.salto-=dt;if(p.sudah)return;
 B.x=p.x;B.z=p.z;B.y=Math.max(B.y,.32)+(2.1-B.y)*Math.min(1,dt*10);B.vx=B.vy=B.vz=0;
-if(p.salto<.45){p.sudah=true;const fx=p.dx,gx=p.team?-L:L;kick(p,gx-p.x,(R()-.5)*4-p.z,22,2);p.dx=fx;p.dz=0;p.cd=1.4;beep(600,.25)}}
+if(p.salto<.45){p.sudah=true;const fx=p.dx,gx=p.team?-L:L;kick(p,gx-p.x,(R()-.5)*4-p.z,22,1);if(R()<.65)P[(1-p.team)*5].cd=1;p.dx=fx;p.dz=0;p.cd=1.4;beep(600,.25)}}
 function poseSalto(p){const k=1-p.salto/.9,a=-k*Math.PI*2,n=-1.1*Math.sin(a);
 p.o.position.set(p.x+p.dx*n,1.1-1.1*Math.cos(a)+Math.sin(k*Math.PI)*1.1,p.z+p.dz*n);
 p.o.rotation.set(a,Math.atan2(p.dx,p.dz),0,'YXZ');p.legs[0].rotation.x=-2.2*Math.sin(k*Math.PI);p.legs[1].rotation.x=-1}
@@ -2284,13 +2284,13 @@ update=function(dt){
  // cek tiang dan mistar sebelum bola melewati garis gawang
  if(!B.own&&Math.abs(B.x)<L&&Math.abs(B.x+B.vx*dt)>=L){const t=(L-Math.abs(B.x))/Math.abs(B.vx),z=B.z+B.vz*t,y=B.y+B.vy*t;
   const tiang=Math.abs(Math.abs(z)-GW)<.4&&y<2.75,mistar=Math.abs(z)<GW&&y>=2.3&&y<2.75;
-  if(tiang||mistar){B.x=Math.sign(B.x)*(L-.15);B.vx*=-.55;B.vz+=R()*8-4;B.cu=null;komik('PLAKK!','plakk');beep(220,.15);guncang=.5}}
+  if(tiang||mistar){B.x=Math.sign(B.x)*(L-.15);B.vx*=-.55;B.vz+=R()*8-4;B.cu=null;komik('PLAKK!','plakk');window.teng&&teng();beep(220,.15);guncang=.5}}
  const kiperLama=B.own&&B.own.keeper,laju=Math.hypot(B.vx,B.vz),sayLama=sayT;
  update1(dt);
  const k=B.own;
  const tangkap=!kiperLama&&k&&k.keeper&&tendangan&&k.team!==tendangan.tim&&laju>6&&performance.now()-tendangan.waktu<4000;
  const tepis=sayT>sayLama&&sayP&&sayP.keeper&&$('say').textContent==='TEPIS!';
- if(tangkap||tepis){balon(tangkap?k:sayP);tendangan=null}}}
+ if(tangkap||tepis){if(tangkap)balon(k);tendangan=null}}}
 // ===== injak bola, kiper hidup, tayangan ulang penyelamatan =====
 {
 let simpan=null,tunda=0;
@@ -2357,7 +2357,7 @@ function kiperHidup(p,dt){
  if(punya){const d=p.aksi&&p.aksi.jenis==='tendang'?.65:.45,f=Math.sin(yaw),g=Math.cos(yaw);
   B.x=p.x+f*d;B.z=p.z+g*d;B.y=p.aksi?(p.aksi.jenis==='lempar'?2:Math.max(.35,1.1-p.aksi.t*1.5)):1.15;
   if(p.aksi&&p.aksi.t>.6){const j=p.aksi.jenis;p.aksi=null;p.hold=0;pass(p,-s,0);
-   if(j==='lempar'){B.y=1.9;B.vy=3;say(p,'TANGKAP!')}else{B.y=.4;B.vy=6;say(p,'TERIMA NIH!')}}
+   if(j==='lempar'){B.y=1.9;B.vy=3;say(p,'TERIMA NIH!')}else{B.y=.4;B.vy=6;say(p,'TERIMA NIH!')}}
  }else p.aksi=null;
  if(B.own===p&&!p.aksi){p.o.updateMatrixWorld(true);
   const bola=p.o.localToWorld(new T.Vector3(0,1.48-.66*Math.cos(x),.07-.62*Math.sin(x)));
@@ -2389,7 +2389,7 @@ const aura=[0,1,2,3].map(()=>mesh(new T.CylinderGeometry(.75,.5,2.1,16,1,true),b
 const auraBola=mesh(ball3(.55),bahanAura);
 [...aura,auraBola].forEach(m=>{m.castShadow=false;m.visible=false});
 
-function stiker(teks,kelas){const el=document.createElement('div');el.id='stikerSkill';el.className=kelas;el.textContent=teks;
+function stiker(teks,kelas){bunyiSuara(teks);const el=document.createElement('div');el.id='stikerSkill';el.className=kelas;el.textContent=teks;
  document.body.append(el);setTimeout(()=>el.remove(),1800)}
 function matikanEfek(){[...aura,auraBola].forEach(m=>m.visible=false)}
 function reset(){akhirPegang=null;S=null;matikanEfek()}
@@ -2643,7 +2643,35 @@ const auraBola=mesh(ball3(.55),bahanAura);
 // --- stiker dan efek ---
 function tempelStiker(teks,kelas){const el=document.createElement('div');el.id='stikerSkill';el.className=kelas;el.textContent=teks;
  document.body.append(el);setTimeout(()=>el.remove(),1800)}
+// ===== SUARA KESAKTIAN =====
+const skt=new(window.AudioContext||window.webkitAudioContext)();
+const bus=skt.createGain(),gema=skt.createDelay(),balik=skt.createGain();
+bus.gain.value=.8;gema.delayTime.value=.3;balik.gain.value=.35;
+bus.connect(skt.destination);bus.connect(gema);gema.connect(balik);balik.connect(gema);balik.connect(skt.destination);
+addEventListener('pointerdown',()=>skt.resume(),true);
+function ketuk(f,lama,kuat,tunda=0){
+ if(!suara||skt.state!=='running')return;
+ const t=skt.currentTime+tunda,o=skt.createOscillator(),g=skt.createGain();
+ o.frequency.value=f;
+ g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(kuat,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+lama);
+ o.connect(g);g.connect(bus);o.start(t);o.stop(t+lama)}
+function geram(dari,ke,lama,kuat,tunda=0){ // nada kasar yang meluncur
+ if(!suara||skt.state!=='running')return;
+ const t=skt.currentTime+tunda,o=skt.createOscillator(),g=skt.createGain();o.type='sawtooth';
+ o.frequency.setValueAtTime(dari,t);o.frequency.exponentialRampToValueAtTime(ke,t+lama);
+ g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(kuat,t+lama*.3);g.gain.exponentialRampToValueAtTime(.001,t+lama);
+ o.connect(g);g.connect(bus);o.start(t);o.stop(t+lama)}
+let aktif=false,waktuNada=0;
+setInterval(()=>{
+ if(!run||jeda||!auraBola.visible){aktif=false;return}
+ if(!aktif){aktif=true;               // skill menyala: dentuman + naik mengancam
+  geram(160,35,.9,.6);geram(70,420,1.1,.25,.2)}
+ if(Date.now()-waktuNada>750){waktuNada=Date.now(); // selama aktif
+  geram(73,70,1,.3);geram(104,99,1,.22);             // geraman sumbang
+  geram(130,55,.2,.5);geram(120,50,.25,.4,.3)}       // dug-dug
+},50);
 function stiker(teks,kelas,tim){           // tim kosong = dilihat dua pemain
+ bunyiSuara(teks);
  if(tim!==1)tempelStiker(teks,kelas);
  cap={n:(cap?cap.n:0)+1,teks,kelas,tim}}
 function matikanEfek(){[...aura,auraBola].forEach(m=>m.visible=false)}
@@ -2713,6 +2741,7 @@ function jalankan(dt){
  });
  if(langkah){
   S.waktu+=dt;const k=Math.min(1,S.waktu/langkah.t),p=S.orang[langkah.r],akhir=S.i===S.langkah.length-1;
+  if(akhir&&!S.habis){S.habis=true;say(S.orang[S.langkah[S.i-1].r],'Habisiin!');sayT=2} // gelembung pengumpan, 2 detik
   if(langkah.bawa){B.x=p.x+p.dx*.8;B.z=p.z+p.dz*.8;B.y=.32}
   else{                             // umpan terakhir diarahkan tepat ke kaki penendang
    const tx=langkah.x+(akhir?.55:.7)*S.s,tz=langkah.z-(akhir?.17*S.s:0);
@@ -2801,7 +2830,7 @@ function pose(p,arah,w){
  p.legs[1].rotation.x=pinggul;p.legs[1].lutut.rotation.x=lutut;
  p.legs[0].rotation.x=tumpu;p.legs[0].lutut.rotation.x=tekuk;
  p.arms[0].rotation.set(pinggul*.8,0,-tinggi*1.6);p.arms[1].rotation.set(-pinggul*.6,0,tinggi*1.9)}
-document.head.insertAdjacentHTML('beforeend','<style>body.akhir #shoot::after,body.akhir #dash::after,body.akhir #tackle::after{position:absolute;left:50%;top:-18px;translate:-50% 0;white-space:nowrap;font:800 12px system-ui;background:#ffd21f;color:#08163a;padding:2px 6px;border-radius:6px}body.akhir #shoot::after{content:"TENDANG"}body.akhir #dash::after{content:"SUNDUL"}body.akhir #tackle::after{content:"SALTO"}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>body.akhir #dash,body.akhir #tackle{font-size:0}body.akhir #dash::after,body.akhir #tackle::after{font:800 12px system-ui}body.akhir #dash::after{content:"SUNDUL"}body.akhir #tackle::after{content:"SALTO"}</style>');
 setInterval(()=>{window.skillAktif=!!S;document.body.classList.toggle('akhir',!!S&&S.tim===0&&S.warna===0x4fc3f7)},150);
 GERAK.forEach(g=>g[6]*=1.5); // tendangan lebih melayang
 function tembakSkill(){
@@ -2812,7 +2841,7 @@ function tembakSkill(){
   selesaiSkill();if(p.team)p2=p;else me=p;B.dariLempar=false;p.mulaiGocek=performance.now();
   document.querySelectorAll('.komik').forEach(e=>e.remove());
   if(c==='salto'){B.y=1.8;salto(p);window.apiSalto=p}
-  else{B.y=2;kick(p,(p.team?-L:L)-B.x,(R()-.5)*(GW*1.6)-B.z,21,1);B.dariSkill=true;p.lompat=.45;say(p,'SUNDUL!');bakar=true;guncang=.9}
+  else{B.y=2;kick(p,(p.team?-L:L)-B.x,(R()-.5)*(GW*1.6)-B.z,21,1);if(R()<.65)P[(1-p.team)*5].cd=1;B.dariSkill=true;p.lompat=.45;say(p,'SUNDUL!');bakar=true;guncang=.9}
   return}
  if(!p.team)me=p;
  P.forEach(q=>{if(q.team!==p.team&&!q.keeper)q.cd=1.2});
@@ -3320,6 +3349,7 @@ function tickSawer(dt){
  const k=Math.max(0,Math.min(1,(t-1.5)/2.8)),sudut=.45+k*.8+Math.max(0,t-4.3)*.05,jarak=9-k*5.3;
  cam.position.set(x+Math.sin(sudut)*jarak,3.4-k*1.3,sisi*(W+.9)-sisi*Math.cos(sudut)*jarak);
  cam.lookAt(x+(p.x-x)*(1-k)*.5,1.25,sisi*(W+.9));
+ if(sini.hidden&&t<4.3)bunyiSuara('SINI, BANG!');
  sini.hidden=t>=4.3;
  cam.updateMatrixWorld();v3.set(x,2.4,o.position.z).project(cam);
  sini.style.left=Math.max(60,Math.min(document.body.clientWidth-60,(v3.x+1)/2*document.body.clientWidth))+'px';
@@ -3821,7 +3851,7 @@ function sontek(p){
 // TENDANG geser ke atas saat bola di udara = sundulan ke gawang
 function sundul(p){
  udara=false;const gx=p.team?-L:L;
- kick(p,gx-B.x,jz*(GW-.6)-B.z,19,2);p.lompat=.45;say(p,'SUNDUL!')}
+ kick(p,gx-B.x,jz*(GW-.6)-B.z,19,1);if(R()<.65)P[(1-p.team)*5].cd=1;p.lompat=.45;say(p,'SUNDUL!')}
 
 const saltoAsli=salto;
 salto=function(p){
@@ -4295,6 +4325,19 @@ $('go').onclick=()=>{tutup();atas=null;go0();antre=opening;if(!opening)mulaiAtas
 const minum0=window.turunMinum;
 window.turunMinum=(teks,kembali,lanjut)=>minum0(teks,kembali,kembali?()=>{lanjut();mulaiAtas(tv())}:lanjut);
 
+// desing angin saat kamera drone bergerak
+function desing(mulai,lama,keras){
+ if(!ac||!suara)return;
+ const n=ac.createBuffer(1,Math.ceil(ac.sampleRate*lama),ac.sampleRate),d=n.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),pan=ac.createStereoPanner(),t=ac.currentTime+mulai;
+ s.buffer=n;f.type='bandpass';f.Q.value=2.5;
+ f.frequency.setValueAtTime(250,t);f.frequency.exponentialRampToValueAtTime(2200,t+lama*.55);f.frequency.exponentialRampToValueAtTime(300,t+lama);
+ g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(keras,t+lama*.55);g.gain.exponentialRampToValueAtTime(.001,t+lama);
+ pan.pan.setValueAtTime(-1,t);pan.pan.linearRampToValueAtTime(1,t+lama);
+ s.connect(f);f.connect(g);g.connect(pan);
+ [0,350,700].forEach(ms=>setTimeout(()=>pan.connect(ac.destination),ms)); // diulang kalau tertahan MP3
+ s.start(t)}
 const kameraDasar=kamera;
 kamera=function(dt){kameraDasar(dt);
  if(ulang&&ulang.t>=0){window.sorotSkill=true;return}   // tayangan ulang tidak tertimpa pilihan kamera
@@ -4311,7 +4354,7 @@ kamera=function(dt){kameraDasar(dt);
  const jml=sc[0]+sc[1];
 if(jml>(kamera.skor||0))kamera.gol=true;else if(jml<(kamera.skor||0)){kamera.gol=false;kamera.t=null}
 kamera.skor=jml;
-if(kamera.gol&&run&&pause<=0&&tunggu&&pulang<0&&!window.bukaBaju){kamera.gol=false;kamera.t=0;atas=null}
+if(kamera.gol&&run&&pause<=0&&tunggu&&pulang<0&&!window.bukaBaju){kamera.gol=false;kamera.t=0;atas=null;desing(0,2.2,1.4);desing(1.8,2.2,1);desing(4.2,1.3,1.6)}
 if(kamera.t!=null){
  if(!run||pulang>=0||window.bukaBaju)kamera.t=null;
  else{kamera.t+=dt;tunggu=true;$('toast').textContent='';
@@ -4528,22 +4571,25 @@ Object.assign(SUARA,{'OPER DULU!':'oper_dulu','TENDANG TERBANG!':'tendang_terban
  TEMBAK_PENONTON:'penonton_tembak',AYO_MULAI:'ayo_mulai',AZAN:'azan'});
 
 const muat={},rusak={};
+window.stopKambing=()=>{const m=muat.mbek_gak_mau;if(m){m.pause();m.currentTime=0}};
 function ambil(f){
  if(!muat[f]){const a=new Audio('suara/'+f+(f==='azan'?'.MP3':'.mp3'));a.preload='auto';a.onerror=()=>rusak[f]=true;muat[f]=a}
  return muat[f]}
 Object.values(SUARA).forEach(ambil);
 
 const DIPAKAI=new Set(`ayo_mulai gol siuuu sini_bang
-salto sundul tendang_terbang haha_kutangkap tangkap
+salto sundul terima_nih tepis tendang_terbang haha_kutangkap tangkap
 emosi dorong tawuran woi_kasar maaf_bang ayok_duel nantang sini_kau ampun sabar sudah_sabar
 awas_kambing mbek_gak_mau
 emak_pulang emak_sore dijewer gantiin
-azan counter_attack tiki_taka gocek_cr7 gocek_messi sawer
+azan counter_attack tiki_taka gocek_cr7 gocek_messi sawer aduh
 buka_baju tanggal_baju kita_balas comeback vamos juara champions`.split(/\s+/));
-window.bunyiSuara=t=>{const f=t==='OPER'?'ambil':SUARA[t];if(!f||!suara||rusak[f])return false;
+window.bunyiSuara=t=>{const f=t==='OPER'?'ambil':SUARA[t];if(f==='ambil'||t==='OPER')return true;
+ if(!f||!suara||rusak[f])return false;
  if(t!=='OPER'&&!DIPAKAI.has(f))return true;
  const k=Date.now();
- if(k-(TERAKHIR[f]||0)>1500){TERAKHIR[f]=k;mp3Terakhir=k;const a=ambil(f);a.currentTime=0;a.play().catch(()=>{})}
+ if(k-(TERAKHIR[f]||0)>(['woi_kasar','maaf_bang','nantang','sabar','sudah_sabar'].includes(f)?8000:1500)){TERAKHIR[f]=k;mp3Terakhir=k;const a=ambil(f);a.currentTime=0;a.play().catch(()=>{});
+  if(f==='awas_kambing')a.onplaying=()=>{a.onplaying=null;setTimeout(()=>{if(!suara||tahap!==1)return;TERAKHIR.mbek_gak_mau=Date.now()+1300;mp3Terakhir=Date.now();const m=ambil('mbek_gak_mau');m.currentTime=.08;m.play().catch(()=>{})},(a.duration-.09)*1000)}}
  return true};
 
 const sayAsli=say;
@@ -4557,7 +4603,7 @@ window.efekGol=function(t){
 
 let dulu=false,magrib=false,ayo=0,tembak=0;
 setInterval(()=>{
- if(dulu&&!tunggu&&run)bunyiSuara('AYO_MULAI');
+ if(dulu&&!tunggu&&run){bunyiSuara('AYO_MULAI');obrol(B.own||me,'Ayo mulai!')}
  dulu=tunggu;
  if(pulang>=0&&!magrib)bunyiSuara('AZAN');
  magrib=pulang>=0;
@@ -4572,18 +4618,26 @@ setInterval(()=>{
 // ===== SUARA SUASANA KAMPUNG (MP3 asli, cadangan dari kode) =====
 (function(){
 const VOLUME=.6; // 0 = mati, 1 = paling keras
-let induk=null,angin=null;
+let induk=null,angin=null,saringAngin=null;
+let naik=0,hembus=1,tujuan=1,gantiAngin=0;
+const siap=()=>!document.getElementById('buka'); // true kalau layar logo sudah hilang
 // taruh file rekaman di folder suara/ dengan nama ini
 const rek={};
 ['kampung','burung','jangkrik','ayam_jago','ayam_betina'].forEach(n=>{
  const a=new Audio('suara/'+n+'.mp3');a.preload='auto';a.volume=n==='kampung'?VOLUME*.6:VOLUME;
  a.onerror=()=>a.rusak=true;rek[n]=a});
 rek.kampung.loop=true;
-function bunyi(n,cadangan){const a=rek[n];if(a.rusak)return cadangan();if(a.paused){a.currentTime=0;a.play().catch(()=>{})}}
+function bunyi(n,cadangan){const a=rek[n];if(a.rusak)return cadangan();a.volume=VOLUME*naik;if(a.paused){a.currentTime=0;a.play().catch(()=>{})}}
 function jaga(){
- const boleh=suara&&!document.hidden,a=rek.kampung;
- induk.gain.setTargetAtTime(boleh?VOLUME:0,ac.currentTime,.3);
-  if(angin) if(angin)angin.gain.value=a.rusak?.5:0;
+ const boleh=suara&&!document.hidden&&siap(),a=rek.kampung;
+ naik=boleh?Math.min(1,naik+.05):0; // muncul pelan, sekitar 6 detik
+ const k=Date.now();
+ if(k>gantiAngin){tujuan=acak(.25,1.6);gantiAngin=k+acak(1500,5000)} // hembusan baru
+ hembus+=(tujuan-hembus)*.15;
+ a.volume=VOLUME*.4*naik; // .4 lebih pelan, .8 lebih keras
+ induk.gain.setTargetAtTime(VOLUME*naik,ac.currentTime,.3);
+ if(angin){angin.gain.setTargetAtTime(0,ac.currentTime,.4);
+  saringAngin.frequency.setTargetAtTime(350+hembus*900,ac.currentTime,.6)}
  if(boleh){if(a.paused&&!a.rusak)a.play().catch(()=>{})}else Object.values(rek).forEach(x=>x.pause());
 }
 const acak=(a,b)=>a+Math.random()*(b-a);
@@ -4593,16 +4647,17 @@ function siapkan(){
  induk=ac.createGain();induk.gain.value=0;
  (typeof sambung==='function'?sambung:induk.connect).call(induk,ac.destination);
  // angin daun: desis lembut yang diulang
- const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);
+ const b=ac.createBuffer(1,ac.sampleRate*12,ac.sampleRate),d=b.getChannelData(0);
  let x=0;for(let i=0;i<d.length;i++){x=x*.97+(Math.random()*2-1)*.03;d[i]=x}
  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
- s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=1500;g.gain.value=0;angin=g;
+ s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=1500;g.gain.value=0;angin=g;saringAngin=f;
  s.connect(f);f.connect(g);g.connect(induk);s.start();
-  ulang(burung,1200,3500);ulang(()=>bunyi('jangkrik',jangkrik),5000,12000);setTimeout(burung,400);
- ulang(()=>bunyi('ayam_jago',ayamJago),12000,25000);ulang(()=>bunyi('ayam_betina',ayamBetina),9000,18000);
+  (function kicau(){const r=Math.random(),tunggu=r<.35?acak(300,900):r<.8?acak(2500,7000):acak(9000,18000);
+ setTimeout(()=>{if(suara&&siap()&&!document.hidden&&ac.state==='running'&&!window.tayangSuara)burung();kicau()},tunggu)})();// suara jangkrik dibuang
+ // suara ayam dibuang
  setInterval(jaga,300);jaga();
 }
-function ulang(fn,min,maks){setTimeout(()=>{if(suara&&!document.hidden&&ac.state==='running')fn();ulang(fn,min,maks)},acak(min,maks))}
+function ulang(fn,min,maks){setTimeout(()=>{if(suara&&siap()&&!document.hidden&&ac.state==='running')fn();ulang(fn,min,maks)},acak(min,maks))}
 // satu nada: frekuensi awal, akhir, mulai, lama, keras, jenis gelombang
 function nada(f1,f2,t,d,v,jenis,saring){
  const o=ac.createOscillator(),g=ac.createGain();o.type=jenis||'sine';
@@ -4613,7 +4668,7 @@ function nada(f1,f2,t,d,v,jenis,saring){
 }
 let lalu=-1;
 function burung(){
- const t=ac.currentTime,v=.22,n=(i,f1,f2,j,d)=>nada(f1,f2,t+i*j,d,v);
+ const t=ac.currentTime,v=acak(.07,.25),k=acak(.85,1.15),n=(i,f1,f2,j,d)=>nada(f1*k,f2*k,t+i*j*acak(.85,1.2),d,v);
  const jenis=[
   ()=>{for(let i=0;i<4;i++)n(i,3200,4300,.13,.08)}, // pipit
   ()=>{n(0,2100,3000,0,.25);n(1,3000,1900,.32,.35)}, // siulan panjang
@@ -4631,10 +4686,166 @@ function ayamBetina(){const t=ac.currentTime;for(let i=0;i<4;i++)nada(520,380,t+
 let sudah=false;
 function nyalakan(){
  siapkan();if(!ac)return;
- ac.resume().then(()=>{if(!sudah&&ac.state==='running'){sudah=true;if(suara)burung()}}).catch(()=>{});
+ ac.resume().catch(()=>{});
 }
 ['pointerup','touchend','click','keydown'].forEach(e=>addEventListener(e,nyalakan,true));
 setTimeout(nyalakan,300); // langsung bunyi kalau HP/aplikasinya mengizinkan
+
+// ===== PELUIT WASIT & BUNYI TIANG =====
+;(()=>{
+function buat(lama,rumus){ // membuat file WAV kecil
+ const sr=22050,n=Math.floor(sr*lama),d=new DataView(new ArrayBuffer(44+n*2));
+ const tulis=(o,s)=>[...s].forEach((h,i)=>d.setUint8(o+i,h.charCodeAt(0)));
+ tulis(0,'RIFF');d.setUint32(4,36+n*2,true);tulis(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);
+ d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);tulis(36,'data');d.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)d.setInt16(44+i*2,Math.max(-1,Math.min(1,rumus(i/sr)))*32767,true);
+ return new Audio(URL.createObjectURL(new Blob([d],{type:'audio/wav'})))}
+const gel=(f,t)=>Math.sin(2*Math.PI*f*t);
+// priiit: nada tinggi yang bergetar
+const priit=buat(.45,t=>gel(2300,t+.0004*gel(28,t))*.35*Math.min(1,t/.02,(.45-t)/.05));
+// teng: besi dipukul
+const besi=buat(.7,t=>(gel(620,t)+.6*gel(1570,t)+.3*gel(2630,t))*.4*Math.exp(-t*6));
+const putar=a=>{if(!suara)return;a.currentTime=0;a.play().catch(()=>{})};
+window.teng=()=>putar(besi);
+let tadi=null,selesai=false;
+setInterval(()=>{
+ if(run&&!jeda&&wajib&&wajib!==tadi&&!wajib.lempar){tadi=wajib;putar(priit)} // kick off & free kick
+ const akhir=pulang>=0;
+ if(akhir&&!selesai){putar(priit);setTimeout(()=>putar(priit),600)}       // selesai: priit priit
+ selesai=akhir;
+},100);
+})();
+// ===== PAKET SUARA TAMBAHAN =====
+;(()=>{
+const hiya=new Audio('suara/hiya.mp3'),ambil=new Audio('suara/ambil.mp3'),minta=new Audio('suara/oper_sini.mp3');
+const putar=a=>{a.currentTime=0;a.play().catch(()=>{})};
+let tujuanTadi=null,bolaMati=false,pemegang=null,pegang=0;
+setInterval(()=>{
+ // oper: "hiya", atau "ambil" kalau dari bola mati
+ if(B.untuk&&B.untuk!==tujuanTadi){if(suara)putar(bolaMati?ambil:hiya);bolaMati=false}
+ else if(B.own)bolaMati=!!(!B.own.keeper&&wajib&&wajib.p===B.own&&!wajib.penalti);
+ tujuanTadi=B.untuk;
+ if(!run||jeda)return;
+ // "oper sini!" kalau bola dipegang lebih dari 3 detik
+ if(B.own!==pemegang){pemegang=B.own;pegang=0}
+ else if(pemegang&&!pemegang.keeper&&!wajib&&pause<=0&&(pegang+=.05)>=3){
+  pegang=0;
+  const teman=P.filter(q=>q!==pemegang&&q.team===pemegang.team&&!q.keeper)
+   .sort((a,b)=>dist(a,pemegang)-dist(b,pemegang))[0];
+  if(teman){say(teman,'Oper sini!');if(suara)putar(minta)}}
+},50);
+})();
+})();
+</script>
+
+<script>
+// ===== "DAPAT!" SAAT BOLA DIREBUT =====
+;(()=>{
+const dapat=new Audio('suara/dapat.mp3');
+let timTadi=null;
+setInterval(()=>{
+ const p=B.own;
+ if(!p)return;                       // bola lepas: ingat tim terakhir
+ if(run&&suara&&!jeda&&!wajib&&!p.keeper&&timTadi!==null&&p.team!==timTadi){
+  dapat.currentTime=0;dapat.play().catch(()=>{})}
+ timTadi=p.team;
+},50);
+})();
+</script>
+<script>
+// ===== TAYANGAN ULANG: SUARA SLOWMOTION MENGGEMA =====
+;(()=>{
+let bus=null,keluar=null,dengung=null,kaki=[],bola=null,laju=0,langkahAkhir=0;
+const tayang=()=>!!ulang&&ulang.t>=0&&run&&!jeda&&suara;
+// semua MP3 jadi lambat, berat, dan bergema selama tayangan ulang
+const putarAsli=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+ const lambat=tayang()&&!this.loop;
+ this.preservesPitch=!lambat;this.playbackRate=lambat?.65:1;
+ if(lambat)[[280,.45],[560,.22],[840,.1]].forEach(([tunda,keras])=>setTimeout(()=>{
+  if(!tayang())return;
+  const g=this.cloneNode();g.preservesPitch=false;g.playbackRate=.65;g.volume=keras;putarAsli.call(g).catch(()=>{})},tunda));
+ return putarAsli.call(this)};
+function siapkan(){
+ if(!bus){bus=ac.createGain();keluar=ac.createGain();
+  const gema=ac.createDelay(1),balik=ac.createGain(),redam=ac.createBiquadFilter();
+  gema.delayTime.value=.27;balik.gain.value=.55;redam.type='lowpass';redam.frequency.value=1400;
+  bus.connect(keluar);bus.connect(gema);gema.connect(redam);redam.connect(balik);balik.connect(gema);redam.connect(keluar)}
+ keluar.connect(ac.destination)} // diulang tiap saat, aman walau sempat tertahan saat MP3 baru diputar
+function dentum(dari,ke,lama,kuat){
+ const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+ o.frequency.setValueAtTime(dari,t);o.frequency.exponentialRampToValueAtTime(ke,t+lama);
+ g.gain.setValueAtTime(kuat,t);g.gain.exponentialRampToValueAtTime(.001,t+lama);
+ o.connect(g);g.connect(bus);o.start(t);o.stop(t+lama)}
+setInterval(()=>{
+ if(!ac||!tayang()){
+  if(dengung){dengung.stop();dengung=null}
+  if(keluar)keluar.gain.value=0;
+  kaki=[];bola=null;laju=0;return}
+ siapkan();keluar.gain.value=1;
+ if(!dengung){ // dengung berat khas gerak lambat
+  dengung=ac.createOscillator();const g=ac.createGain();dengung.frequency.value=55;g.gain.value=.12;
+  dengung.connect(g);g.connect(bus);dengung.start();dentum(400,40,1.2,.4)}
+ P.forEach((p,i)=>{ // langkah kaki
+  const a=p.legs[0].rotation.x,arah=a>.08?1:a<-.08?-1:0;
+  if(!arah)return;
+  if(kaki[i]&&kaki[i]!==arah&&Date.now()-langkahAkhir>110){langkahAkhir=Date.now();dentum(130,45,.22,.6)}
+  kaki[i]=arah});
+ if(bola){const v=Math.hypot(B.x-bola[0],B.z-bola[1]);
+  if(v-laju>.12)dentum(220,35,.7,.9); // bola ditendang
+  laju=v}
+ bola=[B.x,B.z]},30);
+})();
+</script>
+<script>
+// ===== DETAK JANTUNG, BACKSOUND, DAN SUARA KAMBING =====
+;(()=>{
+const latar=new Audio('suara/backsound.mp3');latar.loop=true;latar.volume=.25;
+const kambingBunyi=new Set(),putarSebelumnya=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+ if(this.src.includes('mbek_gak_mau'))kambingBunyi.add(this);
+ return putarSebelumnya.call(this)};
+function detak(tunda,kuat){
+ const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+tunda;
+ o.type='triangle';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);
+ g.gain.setValueAtTime(kuat,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);
+ o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.2)}
+let detakAkhir=0;
+setInterval(()=>{
+ // backsound sepanjang game
+ if(!suara||document.hidden||window.tayangSuara)latar.pause();
+ else if(latar.paused){
+  const u=document.getElementById('utama'),b=document.body.classList;
+  if(!document.getElementById('buka')&&b.contains('menu')&&!b.contains('opening')&&u&&u.style.display!=='none'&&u.dataset.layar==='utama')latar.sudahMulai=true;
+  if(latar.sudahMulai)latar.play().catch(()=>{})}
+ // kambing diam begitu permainan lanjut
+ if(tahap!==1||!run)kambingBunyi.forEach(a=>{if(!a.paused){a.pause();a.currentTime=0}});
+ // detak jantung saat tayangan ulang
+ window.tayangSuara=!!ulang&&ulang.t>=0&&run&&!jeda&&suara;
+ if(window.tayangSuara&&ac&&Date.now()-detakAkhir>950){detakAkhir=Date.now();detak(0,.9);detak(.28,.6)}
+},50);
+})();
+</script>
+<script>
+// ===== PEMAIN BERNAPAS SAAT DIAM =====
+;(()=>{
+const napas=P.map(p=>({x:p.o.position.x,z:p.o.position.z,a:0}));
+let lalu=0;
+(function bernapas(ms){requestAnimationFrame(bernapas);
+ const dt=Math.min(.05,((ms||0)-lalu)/1000);lalu=ms||0;
+ P.forEach((p,i)=>{
+  const n=napas[i],o=p.o,geser=Math.hypot(o.position.x-n.x,o.position.z-n.z);
+  n.x=o.position.x;n.z=o.position.z;
+  const diam=geser<dt*.2&&!(p.slide>0)&&!(p.down>0)&&!(p.salto>0)&&!p.skill;
+  n.a=diam?Math.min(1,n.a+dt*1.5):Math.max(0,n.a-dt*5); // muncul pelan, hilang cepat
+  const s=(Math.sin(lalu/1000*2.8+i*1.7)+1)/2*n.a,dada=o.children[0];
+  dada.scale.set(1+.07*s,1+.03*s,.65*(1+.16*s));
+  o.children.forEach(m=>{
+   if(!m.isMesh)return;
+   const y=m.userData.yAsal??(m.userData.yAsal=m.position.y);
+   if(y>1.55)m.position.y=y+.035*s}); // leher dan kepala
+  p.arms.forEach(l=>l.position.y=1.48+.04*s); // bahu
+ })})();
 })();
 </script>
 </body>
