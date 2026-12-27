@@ -1,0 +1,75 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Stik Bola Kampung</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#050d22;color:#fff;font:800 14px system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+div,button{box-sizing:border-box;position:fixed;touch-action:none}
+:root{--u:min(.36vmin,.28vw)}
+#joy{left:calc(var(--u)*24 + env(safe-area-inset-left,0px));bottom:calc(var(--u)*24);width:calc(var(--u)*128);height:calc(var(--u)*128);border-radius:50%;background:#0004;border:2px solid #fff6}
+#knob{position:absolute;left:29.5%;top:29.5%;width:41%;height:41%;border-radius:50%;background:#fffc}
+button{width:calc(var(--u)*70);height:calc(var(--u)*70);border-radius:50%;border:3px solid #fff9;background:#3b2412b3;color:#fff;font:inherit}
+button.on{background:#e8890c}
+button[data-a]:not([data-a=""])::after{content:attr(data-a);position:absolute;left:50%;top:-18px;translate:-50% 0;white-space:nowrap;font:800 12px system-ui;background:#ffd21f;color:#08163a;padding:2px 6px;border-radius:6px}
+#pass,#shoot,#tackle,#dash{margin-right:env(safe-area-inset-right,0px);font-size:calc(var(--u)*13)}
+#shoot{width:calc(var(--u)*88);height:calc(var(--u)*88);right:calc(var(--u)*16);bottom:calc(var(--u)*30);background:#c62828cc}
+#pass{right:calc(var(--u)*118);bottom:calc(var(--u)*18)}#tackle{right:calc(var(--u)*30);bottom:calc(var(--u)*132)}#dash{right:calc(var(--u)*116);bottom:calc(var(--u)*104)}
+#menu{left:50%;top:8px;translate:-50% 0;width:auto;height:36px;padding:0 16px;border-radius:99px}
+#ket{left:0;right:0;bottom:6px;text-align:center;color:#ffd21f;pointer-events:none}
+</style></head><body>
+<div id="joy"><div id="knob"></div></div>
+<button id="pass">OPER</button><button id="shoot">TENDANG</button><button id="tackle">TEKEL</button><button id="dash">LARI</button>
+<button id="menu">JEDA</button><button id="scan" style="left:10px;top:52px;width:auto;height:36px;padding:0 14px;border-radius:99px">📷 Scan QR</button><div id="ket">Menyambungkan...</div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),kode=(new URLSearchParams(location.search).get('k')||localStorage.getItem('kode')||'').trim().toUpperCase();
+localStorage.setItem('kode',kode);
+let c=null,x=0,z=0;
+const kirim=d=>{if(c&&c.open)c.send(d)},ket=t=>$('ket').textContent=t;
+function sambung(){if(!kode)return ket('Buka lewat link dari Pengaturan di PC.');
+ const p=new Peer();let ulang=false;
+ const lagi=()=>{if(ulang)return;ulang=true;c=null;ket('Terputus. Mencoba lagi...');p.destroy();setTimeout(sambung,2000)};
+ p.on('open',()=>{const k=p.connect('bolastik-'+kode,{reliable:true});k.on('open',()=>{c=k;ket('Tersambung ✔')});k.on('data',d=>{if(d.t==='label')['pass','shoot','tackle','dash'].forEach((id,i)=>{$(id).textContent=d.l[i][0];$(id).dataset.a=d.l[i][1]})});k.on('close',lagi)});
+ p.on('error',lagi)}
+const joy=$('joy');let jid=null;
+function geser(e){const r=joy.getBoundingClientRect();x=(e.clientX-r.left-r.width/2)/(r.width*.375);z=(e.clientY-r.top-r.height/2)/(r.width*.375);
+ const n=Math.hypot(x,z);if(n>1){x/=n;z/=n}$('knob').style.transform=`translate(${x*75}%,${z*75}%)`;kirim({t:'j',x,z})}
+joy.onpointerdown=e=>{jid=e.pointerId;joy.setPointerCapture(jid);geser(e)};
+joy.onpointermove=e=>{if(e.pointerId===jid)geser(e)};
+joy.onpointerup=joy.onpointercancel=()=>{jid=null;x=z=0;$('knob').style.transform='';kirim({t:'j',x,z})};
+for(const id of['pass','shoot','tackle','dash']){const el=$(id);let ax=0,ay=0;
+ const k=e=>kirim({t:'b',b:id,e:e.type,x:e.clientX-ax,y:e.clientY-ay});
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);el.classList.add('on');ax=e.clientX;ay=e.clientY;k(e);navigator.vibrate&&navigator.vibrate(15)};
+ el.onpointermove=e=>{if(el.classList.contains('on'))k(e)};
+ el.onpointerup=el.onpointercancel=e=>{el.classList.remove('on');k(e)}}
+$('menu').onclick=()=>kirim({t:'menu'});
+setInterval(()=>kirim({t:'j',x,z}),200);
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().then(()=>screen.orientation.lock('landscape')).catch(()=>{})});
+const dariFile=!/^https?:$/.test(location.protocol);
+$('scan').onclick=async e=>{e.stopPropagation();
+ if(!navigator.mediaDevices?.getUserMedia)return alert('Kamera tidak tersedia. Buka stik lewat link https di browser HP.');
+ let aliran;
+ try{aliran=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}
+ catch(err){return alert('Kamera tidak bisa dibuka ('+err.name+'). Izinkan kamera di pengaturan situs.')}
+ const layar=document.createElement('div'),video=document.createElement('video'),tutup=document.createElement('button'),kanvas=document.createElement('canvas');
+ layar.style.cssText='inset:0;z-index:10;background:#000';video.style.cssText='width:100%;height:100%;object-fit:contain';
+ video.muted=video.playsInline=true;video.srcObject=aliran;tutup.textContent='✕ Tutup';
+ tutup.style.cssText='right:10px;top:8px;width:auto;height:36px;padding:0 14px;border-radius:99px;background:#000a';
+ layar.append(video,tutup);document.body.append(layar);
+ let jalan=true;const selesai=()=>{jalan=false;aliran.getTracks().forEach(t=>t.stop());layar.remove()};
+ tutup.onclick=ev=>{ev.stopPropagation();selesai()};
+ try{await video.play();
+  if(!window.jsQR)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=ok;s.onerror=no;document.head.append(s)})}
+ catch(err){selesai();return alert('Gagal memulai pemindai. Cek internet.')}
+ (function baca(){if(!jalan)return;
+  if(video.videoWidth){kanvas.width=video.videoWidth;kanvas.height=video.videoHeight;
+   const g=kanvas.getContext('2d',{willReadFrequently:true});g.drawImage(video,0,0);
+   const hasil=jsQR(g.getImageData(0,0,kanvas.width,kanvas.height).data,kanvas.width,kanvas.height);
+   if(hasil){let k='';try{k=(new URL(hasil.data).searchParams.get('k')||'').toUpperCase()}catch(e){}
+    if(/^[A-Z0-9]{8}$/.test(k)){selesai();localStorage.setItem('kode',k);location.search='?k='+k;return}}}
+  requestAnimationFrame(baca)})()};
+sambung();
+if(dariFile){const d=document.createElement('div');d.style.cssText='inset:0;z-index:20;background:#050d22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center';
+ d.innerHTML=`<div style="position:static">Stik ini dibuka dari file, jadi kamera tidak bisa dipakai.</div><a href="https://mfawdzi.github.io/Bola-Kampung/stik.html${kode?'?k='+kode:''}" style="padding:14px 22px;border-radius:99px;background:#ffd21f;color:#08163a;text-decoration:none">BUKA VERSI ONLINE</a><div style="position:static;font-size:12px">Lalu di Chrome: menu ⋮ → Tambahkan ke layar utama</div>`;document.body.append(d)}
+else if(!new URLSearchParams(location.search).get('k'))$('scan').click();
+</script></body></html>
