@@ -482,7 +482,7 @@ if(o){B.x=o.x+o.dx*.7;B.z=o.z+o.dz*.7;B.y=o.keeper?1:.32;B.vx=B.vz=B.vy=0;bolaSk
 else{B.x+=B.vx*dt;B.z+=B.vz*dt;B.y+=B.vy*dt;B.vy-=18*dt;
  if(B.y<.32){B.y=.32;if(B.vy<-3)puff(B.x,B.z);if(B.vy<-2){B.vx*=.65;B.vz*=.65}B.vy=B.vy<-2?-B.vy*pantul():0}
  const f=Math.pow(B.y<.4?gesek():.85,dt);B.vx*=f;B.vz*=f;
- for(const p of P)if(p.cd<=0&&p.down<=0&&dist(p,B)<(p.keeper?1.15:.85)&&B.y<(p.keeper?2.3:1.3)){
+ for(const p of P)if(p.cd<=0&&p.down<=0&&(p.keeper&&p.terbang&&p.terbang.t<.6?Math.abs(B.x-p.x)<.6&&dist(p,B)<2.2:dist(p,B)<(p.keeper?1.15:.85))&&B.y<(p.keeper?2.3:1.3)){
   if(p.keeper&&Math.hypot(B.vx,B.vz)>19&&R()<.45){B.vx*=-.4;B.vz+=R()*10-5;p.cd=.6;say(p,'TEPIS!')}else{B.own=p;p.hold=0;if(p.keeper)efek('tangkap')}break}
  if(!B.own){if(Math.abs(B.z)>W)lemparan(1-B.tim);
   if(Math.abs(B.x)>L){if(Math.abs(B.z)<GW&&B.y<2.4){const t=B.x>0?0:1;sc[t]++;$('sc').textContent=sc[0]+' - '+sc[1];pause=2.2;efekGol(t);B.x=Math.sign(B.x)*(L+.8);B.vx=B.vz=0;kickoff.next=1-t}
@@ -2306,6 +2306,7 @@ update=function(dt){
  const save=(!pegang&&B.own&&B.own.keeper&&laju>9)||(sayT>say0&&sayP&&sayP.keeper&&$('say').textContent==='TEPIS!');
  if(save&&B.dariSkill&&!tunda){tunda=.8;B.dariSkill=false}
  if(window.bukaBaju)tunda=0;
+ if(Math.abs(B.z)>W||Math.abs(B.x)>L||(!B.own&&(Math.abs(B.z+B.vz*1.5)>W||Math.abs(B.x+B.vx*1.5)>L)))tunda=0; // bola out: tanpa tayangan ulang
  if(tunda){tunda-=dt;if(tunda<=0){tunda=0;if(pause<=0&&rekaman.length>30){simpan={f:rekaman.slice(-45),asli:foto(),t:0};sayT=0}}}
  P.forEach((p,i)=>{
   p.legs[0].lutut.rotation.x=p.legs[1].lutut.rotation.x=0;
@@ -2333,14 +2334,18 @@ function kiperHidup(p,dt){
  // baca arah tembakan lalu terbang
  const sampai=B.vx?(p.x-B.x)/B.vx:-1;
  if(!p.terbang&&!B.own&&B.vx*s>9&&sampai>0&&sampai<.35){const beda=B.z+B.vz*sampai-p.z;
-  if(Math.abs(beda)<4)p.terbang={t:0,yaw,sisi:Math.sign(beda*Math.sin(yaw))||1,arah:Math.sign(beda)||1,z:Math.max(-GW,Math.min(GW,p.z+beda))}}
- if(p.terbang){const D=p.terbang,t=D.t+=dt,a=Math.sin(Math.min(1,t/.3)*1.57),j=Math.max(0,Math.min(1,(t-.3)/.25))**2,bangun=Math.max(0,Math.min(1,(t-1.5)/.4));
+  if(Math.abs(beda)<4){const k=Math.min(1,Math.abs(beda)/2),arah=Math.sign(beda)||1,miring=1.15*k,
+   tinggi=Math.max(.32,B.y+B.vy*sampai-9*sampai*sampai); // tinggi bola saat sampai di kiper
+   p.terbang={t:0,yaw,k,arah,sisi:Math.sign(beda*Math.sin(yaw))||1,T:Math.max(.08,sampai),
+    h:Math.max(0,Math.min(1.3,tinggi-2.12*Math.cos(miring))),
+    z:Math.max(-GW,Math.min(GW,p.z+beda-arah*2.12*Math.sin(miring)))}}}
+ if(p.terbang){const D=p.terbang,sisa=Math.max(dt,(.3-D.t)*D.T/.3),t=D.t+=D.t<.3?dt*.3/D.T:dt,a=Math.sin(Math.min(1,t/.3)*1.57),j=Math.max(0,Math.min(1,(t-.3)/.25))**2,bangun=Math.max(0,Math.min(1,(t-1.5)/.4));
   p.hold=0;
-  if(t<.55){if(!B.own)p.z+=Math.max(-5*dt,Math.min(5*dt,D.z-p.z))}
+  if(t<.55){if(!B.own)p.z+=Math.max(-9*dt,Math.min(9*dt,(D.z-p.z)*dt/sisa))}
   else if(t<1.15){p.z+=D.arah*7*(1-(t-.55)/.6)*dt;puff(p.x,p.z+D.arah*R()*1.8,1.8)}
   p.o.position.z=p.z;
-  miring=D.sisi*(1.15*a+.37*j)*(1-bangun);
-  y=(.8*a*(1-j)+.32*j)*(1-bangun);
+  miring=D.sisi*(1.15*D.k*a+.37*j)*(1-bangun);
+  y=(D.h*a*(1-j)+.32*j)*(1-bangun);
   x=(-.5-2.4*a)*(1-bangun)+(punya?-1.35:-.5)*bangun;
   p.legs[0].rotation.x=-.35*(1-bangun);p.legs[1].rotation.x=.25*(1-bangun);
   if(!D.debu&&t>=.55){D.debu=true;efek('jatuh');for(let i=0;i<5;i++)puff(p.x,p.z+D.arah*i*.45,2.4);guncang=.25;beep(70,.15)}
@@ -4801,6 +4806,7 @@ setInterval(()=>{
 // ===== DETAK JANTUNG, BACKSOUND, DAN SUARA KAMBING =====
 ;(()=>{
 const latar=new Audio('suara/backsound.mp3');latar.loop=true;latar.volume=.25;
+const lari=new Audio('suara/lari_sampai_sore.mp3');lari.loop=true;lari.volume=.5;
 const kambingBunyi=new Set(),putarSebelumnya=HTMLMediaElement.prototype.play;
 HTMLMediaElement.prototype.play=function(){
  if(this.src.includes('mbek_gak_mau'))kambingBunyi.add(this);
@@ -4812,12 +4818,16 @@ function detak(tunda,kuat){
  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.2)}
 let detakAkhir=0;
 setInterval(()=>{
- // backsound sepanjang game
- if(!suara||document.hidden||window.tayangSuara)latar.pause();
- else if(latar.paused){
-  const u=document.getElementById('utama'),b=document.body.classList;
-  if(!document.getElementById('buka')&&b.contains('menu')&&!b.contains('opening')&&u&&u.style.display!=='none'&&u.dataset.layar==='utama')latar.sudahMulai=true;
-  if(latar.sudahMulai)latar.play().catch(()=>{})}
+ // lari_sampai_sore hanya di halaman utama, backsound di layar lain
+ const u=document.getElementById('utama'),b=document.body.classList,
+  diUtama=!document.getElementById('buka')&&b.contains('menu')&&!b.contains('opening')&&!!u&&u.style.display!=='none'&&u.dataset.layar==='utama',
+  bisa=suara&&!document.hidden&&!window.tayangSuara;
+ if(diUtama)latar.sudahMulai=true;
+ if(!diUtama){lari.pause();lari.currentTime=0}
+ else if(!bisa)lari.pause();
+ else if(lari.paused)lari.play().catch(()=>{});
+ if(!bisa||diUtama)latar.pause();
+ else if(latar.paused&&latar.sudahMulai)latar.play().catch(()=>{});
  // kambing diam begitu permainan lanjut
  if(tahap!==1||!run)kambingBunyi.forEach(a=>{if(!a.paused){a.pause();a.currentTime=0}});
  // detak jantung saat tayangan ulang
@@ -4847,6 +4857,28 @@ let lalu=0;
   p.arms.forEach(l=>l.position.y=1.48+.04*s); // bahu
  })})();
 })();
+</script>
+<script>
+// ===== SUNDULAN: bola benar-benar kena kepala =====
+{
+let sd=null;
+const sayDulu=say;
+say=function(p,t){sayDulu(p,t);
+ if(t==='SUNDUL!')sd={p,t:0,x:B.x,y:B.y,z:B.z,vx:B.vx,vy:B.vy,vz:B.vz}};
+const updateDulu=update;
+update=function(dt){
+ if(sd&&(!run||pause>0))sd=null;
+ if(!sd||jeda){updateDulu(dt);return}
+ const s=sd,p=s.p;s.t+=dt;
+ const u=Math.min(1,s.t/.225),h=Math.sin(u*Math.PI/2)*.8,
+  kx=Math.max(-L+.3,Math.min(L-.3,p.x+p.dx*.52)),ky=2.72,kz=p.z+p.dz*.52;
+ p.o.position.set(p.x,h,p.z);
+ p.o.rotation.set(-.25*Math.sin(u*Math.PI),Math.atan2(p.dx,p.dz),0,'YXZ');
+ B.x=s.x+(kx-s.x)*u;B.y=s.y+(ky-s.y)*u;B.z=s.z+(kz-s.z)*u;B.vx=B.vy=B.vz=0;
+ if(s.t>=.32){ // tahan sebentar di kepala, lalu meluncur
+  B.vx=s.vx;B.vy=Math.min(s.vy,0);B.vz=s.vz;p.lompat=.225;sd=null;efek('sundul');puff(B.x,B.z)}
+};
+}
 </script>
 </body>
 </html>
